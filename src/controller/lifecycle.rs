@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use super::app_controller::{AppController, with_controller};
+use super::app_controller::{self, AppController, with_controller};
 use super::bindings;
 use crate::config::{self, Config};
-use crate::core::model::WindowInfo;
+use crate::core::model::{WindowId, WindowInfo};
 use crate::core::system_shortcuts::conflicts;
 use crate::macos::system_shortcuts;
 use crate::tracker::messages::Msg;
@@ -21,6 +21,10 @@ pub fn reload_config() {
 
 /// From the settings window: apply the change, write it to disk and activate it immediately.
 pub fn update_config(change: impl FnOnce(&mut Config)) {
+    if !app_controller::is_installed() {
+        update_config_before_start(change);
+        return;
+    }
     with_controller(|c| {
         change(&mut c.config);
         config::save(&c.config);
@@ -30,12 +34,36 @@ pub fn update_config(change: impl FnOnce(&mut Config)) {
 
 /// Current settings shown by the settings window.
 pub fn current_config() -> Config {
-    with_controller(|c| c.config.clone()).unwrap_or_default()
+    with_controller(|c| c.config.clone()).unwrap_or_else(config::load_or_create)
 }
 
-/// Our settings window was opened or closed (see `ui::settings::own_window`).
-pub fn report_self_window(window: Option<WindowInfo>) {
-    with_controller(|c| c.tracker.send(Msg::SelfWindow(window)));
+/// Before Accessibility is granted the services are not running: the change is still saved, and the settings that
+/// need no services are applied. The services read the file when they start.
+fn update_config_before_start(change: impl FnOnce(&mut Config)) {
+    let mut config = config::load_or_create();
+    change(&mut config);
+    config::save(&config);
+    apply_without_services(&config);
+}
+
+fn apply_without_services(config: &Config) {
+    if crate::i18n::apply(config.general.language)
+        && let Some(mtm) = MainThreadMarker::new()
+    {
+        status_item::rebuild_menu(mtm);
+    }
+    crate::logging::set_level(config.general.log_level);
+    status_item::set_visible(config.general.show_status_item);
+}
+
+/// One of our own windows was opened or became key (see `ui::own_window`).
+pub fn report_self_window_shown(window: WindowInfo) {
+    with_controller(|c| c.tracker.send(Msg::SelfWindowShown(window)));
+}
+
+/// One of our own windows was closed (see `ui::own_window`).
+pub fn report_self_window_closed(id: WindowId) {
+    with_controller(|c| c.tracker.send(Msg::SelfWindowClosed(id)));
 }
 
 /// Called after the event tap is installed. Disabling the system ⌘Tab without a working tap would leave the user with

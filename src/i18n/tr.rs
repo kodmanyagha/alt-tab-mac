@@ -9,12 +9,37 @@ pub fn text(key: Key) -> &'static str {
         MenuOpenConfig => "Ayar dosyasını aç",
         MenuReloadConfig => "Ayar dosyasını yeniden yükle",
         MenuQuit => "Çık",
+        MenuPermissions => "İzinler…",
+        MenuEdit => "Düzen",
+        MenuCopy => "Kopyala",
+        MenuSelectAll => "Tümünü Seç",
+        MenuWindow => "Pencere",
+        MenuMinimize => "Küçült",
+        MenuClose => "Kapat",
+        PermissionsIntro => {
+            "alt-tab-mac'in çalışabilmesi için macOS'un bir izin vermesi gerekiyor. Aşağıdaki adımları izleyin; durumlar kendiliğinden güncellenir."
+        }
+        AccessibilityTitle => "1. Erişilebilirlik (zorunlu)",
+        AccessibilityText => {
+            "Kısayolu yakalamak ve pencereler arasında geçmek için gerekir. Butona tıklayın, açılan listede alt-tab-mac'i açık konuma getirin."
+        }
+        ScreenRecordingTitle => "2. Ekran Kaydı (isteğe bağlı)",
+        ScreenRecordingText => {
+            "Yalnızca pencere önizlemeleri için gerekir; izin yoksa önizleme yerine uygulama ikonu gösterilir. İzni verdikten sonra uygulamayı yeniden başlatın."
+        }
+        PermissionGranted => "✓ İzin verildi",
+        PermissionMissing => "İzin verilmedi",
+        OpenSystemSettings => "Sistem Ayarları'nı aç",
+        RestartApp => "Uygulamayı yeniden başlat",
+        PermissionsReady => "Her şey hazır, alt-tab-mac çalışıyor. Denemek için ⌘Tab'a basın.",
+        PermissionsWaiting => "Erişilebilirlik izni bekleniyor…",
 
         SettingsTitle => "alt-tab-mac Ayarları",
         TabGeneral => "Genel",
         TabShortcuts => "Kısayollar",
         TabAppearance => "Görünüm",
         TabWindows => "Pencereler",
+        TabPermissions => "İzinler",
         TabAbout => "Hakkında",
 
         Startup => "Başlangıç",

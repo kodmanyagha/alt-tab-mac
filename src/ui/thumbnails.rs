@@ -30,6 +30,11 @@ impl ThumbnailCache {
         &self.images[&id]
     }
 
+    /// Stores a ready-made image (developer demo tool).
+    pub fn insert_image(&mut self, id: WindowId, image: Retained<NSImage>) {
+        self.images.insert(id, image);
+    }
+
     /// Drops the images of windows that no longer exist.
     pub fn retain_only(&mut self, alive: impl Iterator<Item = WindowId>) {
         let alive: Vec<WindowId> = alive.collect();

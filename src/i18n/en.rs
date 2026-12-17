@@ -9,12 +9,37 @@ pub fn text(key: Key) -> &'static str {
         MenuOpenConfig => "Open Config File",
         MenuReloadConfig => "Reload Config File",
         MenuQuit => "Quit",
+        MenuPermissions => "Permissions…",
+        MenuEdit => "Edit",
+        MenuCopy => "Copy",
+        MenuSelectAll => "Select All",
+        MenuWindow => "Window",
+        MenuMinimize => "Minimize",
+        MenuClose => "Close",
+        PermissionsIntro => {
+            "alt-tab-mac needs a permission from macOS before it can work. Follow the steps below; the status updates by itself."
+        }
+        AccessibilityTitle => "1. Accessibility (required)",
+        AccessibilityText => {
+            "Needed to catch the shortcut and switch between windows. Click the button and turn alt-tab-mac on in the list that opens."
+        }
+        ScreenRecordingTitle => "2. Screen Recording (optional)",
+        ScreenRecordingText => {
+            "Only needed for window previews; without it, the app icon is shown instead of the preview. Restart the app after granting it."
+        }
+        PermissionGranted => "✓ Granted",
+        PermissionMissing => "Not granted",
+        OpenSystemSettings => "Open System Settings",
+        RestartApp => "Restart app",
+        PermissionsReady => "All set, alt-tab-mac is working. Press ⌘Tab to try it.",
+        PermissionsWaiting => "Waiting for Accessibility permission…",
 
         SettingsTitle => "alt-tab-mac Settings",
         TabGeneral => "General",
         TabShortcuts => "Shortcuts",
         TabAppearance => "Appearance",
         TabWindows => "Windows",
+        TabPermissions => "Permissions",
         TabAbout => "About",
 
         Startup => "Startup",

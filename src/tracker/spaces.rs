@@ -13,7 +13,7 @@ impl Tracker {
         for id in ids {
             self.refresh_window_space(id);
         }
-        self.refresh_self_window_space();
+        self.refresh_self_window_spaces();
     }
 
     pub fn refresh_window_space(&mut self, id: WindowId) {

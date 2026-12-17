@@ -12,7 +12,7 @@ use crate::macos::{capture, event_tap, permissions, screens, shutdown};
 use crate::tracker::messages::Msg;
 use crate::tracker::store::{FocusRegistry, SnapshotStore};
 use crate::tracker::{self, TrackerHandle};
-use crate::ui::{app_delegate, status_item};
+use crate::ui::{app_delegate, settings, status_item};
 use crate::{activator, controller, thumbnails};
 
 const PERMISSION_POLL: Duration = Duration::from_secs(1);
@@ -27,28 +27,30 @@ pub fn run() {
     crate::logging::set_level(config.general.log_level);
     status_item::install(mtm);
     app_delegate::install(mtm);
-    start_when_trusted(config);
+    start_when_trusted(mtm, config);
     app.run();
 }
 
-/// Waits until Accessibility permission is granted, then starts the services.
-fn start_when_trusted(config: Config) {
+/// Waits until Accessibility permission is granted, then starts the services. Without the permission the settings
+/// window opens on its Permissions tab, which explains how to grant it.
+fn start_when_trusted(mtm: MainThreadMarker, config: Config) {
     if permissions::is_trusted() {
         start_services(config);
         return;
     }
     tracing::warn!("waiting for Accessibility permission");
-    permissions::request();
-    poll_permission(config);
+    settings::open_permissions(mtm);
+    poll_permission();
 }
 
-fn poll_permission(config: Config) {
+/// Settings may change while waiting, so the services start with what is in the file by then.
+fn poll_permission() {
     let when = DispatchTime::try_from(PERMISSION_POLL).unwrap_or(DispatchTime::NOW);
     let _ = DispatchQueue::main().after(when, move || {
         if permissions::is_trusted() {
-            start_services(config);
+            start_services(config::load_or_create());
         } else {
-            poll_permission(config);
+            poll_permission();
         }
     });
 }

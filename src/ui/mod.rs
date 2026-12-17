@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 pub mod app_delegate;
+pub mod demo;
 mod fit;
 pub mod fonts;
 pub mod icons;
 mod item_view;
 mod layout;
+mod main_menu;
 mod metrics;
 mod mouse_view;
+pub mod own_window;
 pub mod panel;
 pub mod panel_set;
 pub mod panel_snapshot;

@@ -26,7 +26,7 @@ impl Tracker {
 
     fn windows_in_mru_order(&self) -> Vec<WindowInfo> {
         let tracked = self.windows.values().filter(|w| !w.is_orphan).map(|w| self.decorate(&w.info));
-        let mut list: Vec<WindowInfo> = tracked.chain(self.self_window.iter().cloned()).collect();
+        let mut list: Vec<WindowInfo> = tracked.chain(self.self_windows.iter().cloned()).collect();
         list.sort_by_key(|w| (self.mru.rank(w.id), w.id));
         list
     }

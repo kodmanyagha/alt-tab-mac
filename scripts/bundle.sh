@@ -45,6 +45,7 @@ assemble_bundle() {
     rm -rf "${BUNDLE}"
     mkdir -p "${BUNDLE}/Contents/MacOS" "${BUNDLE}/Contents/Resources"
     sed "s/__VERSION__/${VERSION}/g" packaging/Info.plist > "${BUNDLE}/Contents/Info.plist"
+    cp packaging/icon/AppIcon.icns "${BUNDLE}/Contents/Resources/AppIcon.icns"
     make_universal_binary
 }
 

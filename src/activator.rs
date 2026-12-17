@@ -9,7 +9,7 @@ use crate::core::model::WindowId;
 use crate::macos::focus::{FocusTarget, focus};
 use crate::macos::window_actions;
 use crate::tracker::store::{FocusHandles, FocusRegistry, SnapshotStore};
-use crate::ui::settings::own_window;
+use crate::ui::own_window;
 use std::thread;
 
 #[derive(Clone, Copy, Debug)]

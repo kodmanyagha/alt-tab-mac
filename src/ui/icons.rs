@@ -17,6 +17,11 @@ impl IconCache {
         self.icons.get(&pid).map(|i| &**i)
     }
 
+    /// Stores an icon that did not come from a running app (developer demo tool).
+    pub fn insert(&mut self, pid: Pid, icon: Retained<NSImage>) {
+        self.icons.insert(pid, icon);
+    }
+
     /// Loads icons for pids not seen yet and drops the ones that are gone.
     pub fn sync(&mut self, pids: impl Iterator<Item = Pid>) {
         let wanted: Vec<Pid> = pids.collect();

@@ -19,7 +19,8 @@ impl Tracker {
             Msg::SpaceChanged => self.reconcile(),
             Msg::ScreensChanged(screens) => self.on_screens_changed(screens),
             Msg::Touch(id) => self.touch(id),
-            Msg::SelfWindow(window) => self.set_self_window(window),
+            Msg::SelfWindowShown(window) => self.show_self_window(window),
+            Msg::SelfWindowClosed(id) => self.close_self_window(id),
             Msg::Reconcile => self.reconcile(),
         }
         self.publish();

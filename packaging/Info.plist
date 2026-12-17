@@ -10,6 +10,8 @@
     <string>emirbugra.alttabmac.app</string>
     <key>CFBundleExecutable</key>
     <string>alt-tab-mac</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

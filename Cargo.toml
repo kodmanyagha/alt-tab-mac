@@ -15,6 +15,7 @@ objc2-app-kit = { version = "=0.3.2", default-features = false, features = [
     "objc2-core-foundation",
     "objc2-core-graphics",
     "objc2-quartz-core",
+    "block2",
     "NSApplication",
     "NSRunningApplication",
     "NSWorkspace",
@@ -57,6 +58,7 @@ objc2-app-kit = { version = "=0.3.2", default-features = false, features = [
     "NSUserInterfaceLayout",
     "NSParagraphStyle",
     "NSFontDescriptor",
+    "NSBezierPath",
 ] }
 objc2-core-foundation = "=0.3.2"
 objc2-core-graphics = { version = "=0.3.2", default-features = false, features = [

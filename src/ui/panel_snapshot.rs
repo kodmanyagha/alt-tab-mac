@@ -61,7 +61,7 @@ fn sample(i: usize, pid: Pid, app: &str) -> WindowInfo {
         pid,
         app_name: app.into(),
         bundle_id: String::new(),
-        title: format!("{app} — Belge {}", i + 1),
+        title: format!("{app} — Document {}", i + 1),
         frame: Rect::default(),
         is_minimized: false,
         is_app_hidden: false,

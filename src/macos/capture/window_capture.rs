@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use std::thread;
+
 use super::{legacy, sck};
 use crate::core::geometry::Rect;
 use crate::core::model::WindowId;
@@ -19,10 +21,26 @@ pub fn has_permission() -> bool {
     unsafe { CGPreflightScreenCaptureAccess() }
 }
 
-/// Asks for Screen Recording permission (opens the system prompt).
+/// Asks for Screen Recording permission (opens the system prompt once) and makes sure the app is listed under
+/// System Settings → Screen & System Audio Recording, so the user can turn it on there.
 pub fn request_permission() -> bool {
     // SAFETY: `CGRequestScreenCaptureAccess` has no preconditions.
-    unsafe { CGRequestScreenCaptureAccess() }
+    let granted = unsafe { CGRequestScreenCaptureAccess() };
+    if !granted && os_version::at_least(14) {
+        register_with_screen_capture_kit();
+    }
+    granted
+}
+
+/// Newer macOS versions list an app only after it has used ScreenCaptureKit. The request waits up to two seconds for
+/// an answer, so it runs off the main thread.
+fn register_with_screen_capture_kit() {
+    let spawned = thread::Builder::new().name("screen-recording-probe".into()).spawn(|| {
+        let _listed_even_without_content = sck::load_content();
+    });
+    if let Err(error) = spawned {
+        tracing::error!(%error, "could not start the Screen Recording probe");
+    }
 }
 
 /// Captures the windows. Windows that cannot be captured (other desktop, minimized) are left out of the result.

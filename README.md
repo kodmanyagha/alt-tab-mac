@@ -1,3 +1,5 @@
+<p align="center"><img src="packaging/icon/AppIcon.png" width="128" alt="alt-tab-mac icon"></p>
+
 # alt-tab-mac
 
 **English** | [Türkçe](README_tr.md)
@@ -13,6 +15,18 @@ open source, now and forever.
 - **Light:** ~0% CPU when idle, ~15 MB memory.
 - Intel and Apple Silicon in a single app, macOS 11 Big Sur and later.
 - Turkish and English interface.
+
+<p align="center"><img src="docs/images/icons.gif" alt="The switcher panel in the icons style, with the selection moving from window to window"></p>
+
+## Screenshots
+
+| Previews with the app icon | List |
+|----------------------------|------|
+| <img src="docs/images/previews.gif" alt="Previews style"> | <img src="docs/images/list.gif" alt="List style"> |
+
+| Vertical layout | Permissions tab |
+|-----------------|-----------------|
+| <img src="docs/images/vertical.gif" alt="Vertical layout"> | <img src="docs/images/permissions.png" alt="Permissions tab of the settings window"> |
 
 ## Features
 
@@ -66,10 +80,15 @@ xattr -dr com.apple.quarantine /Applications/alt-tab-mac.app
 
 ### Permissions
 
+The **Permissions** tab of the settings explains both permissions, opens the right page of
+System Settings and shows live whether each one is granted. On first launch the settings
+open on this tab; later it can be reached from the menu bar icon → **Permissions…**.
+
 - **Accessibility** (required): System Settings → Privacy & Security → Accessibility.
   The app starts working as soon as the permission is granted.
 - **Screen Recording** (only for preview styles): System Settings → Privacy & Security →
-  Screen & System Audio Recording. Restart the app after granting it. Without it, the app
+  Screen & System Audio Recording. Restart the app after granting it (the Permissions tab
+  has a **Restart app** button). Without it, the app
   icon is shown in place of the preview.
 
 ## Settings
@@ -94,6 +113,8 @@ logs; Console.app lists it as well.
 ## Building
 
 ```sh
+scripts/make-icon.sh          # after editing packaging/icon/AppIcon.svg: rebuild the .icns and README image
+scripts/make-demo-gifs.sh     # rebuild the README GIFs and screenshots in docs/images/
 scripts/create-dev-cert.sh    # once: local signing certificate, so permissions survive rebuilds
 scripts/bundle.sh             # universal .app → target/alt-tab-mac.app
 scripts/bundle.sh --native    # this machine's architecture only (faster)
@@ -106,6 +127,8 @@ Debugging:
 - `alt-tab-mac --diagnose`: permissions, desktops, window types, preview capture test
 - `alt-tab-mac --render-settings <dir>` / `--render-panel <dir>`: render the settings tabs
   or the panel to PNG files without showing them (`ALT_TAB_LANG=tr|en` picks the language)
+- `alt-tab-mac --render-demo <dir>`: render the panel with made-up windows, one PNG per
+  selection step (used by `scripts/make-demo-gifs.sh`)
 
 ## Releasing
 

@@ -4,9 +4,10 @@ use std::cell::RefCell;
 
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
-use objc2_app_kit::{NSImage, NSStatusBar, NSStatusItem};
+use objc2_app_kit::{NSApplication, NSImage, NSStatusBar, NSStatusItem};
 use objc2_foundation::NSString;
 
+use super::main_menu::build_main_menu;
 use super::status_menu::{MenuTarget, build_menu};
 
 const VARIABLE_LENGTH: f64 = -1.0;
@@ -27,6 +28,7 @@ pub fn install(mtm: MainThreadMarker) {
         button.setImage(status_icon().as_deref());
     }
     item.setMenu(Some(&build_menu(mtm, &target)));
+    install_main_menu(mtm, &target);
     STATUS_ITEM.set(Some(StatusItem { item, target }));
 }
 
@@ -35,6 +37,7 @@ pub fn rebuild_menu(mtm: MainThreadMarker) {
     STATUS_ITEM.with_borrow(|s| {
         if let Some(s) = s {
             s.item.setMenu(Some(&build_menu(mtm, &s.target)));
+            install_main_menu(mtm, &s.target);
         }
     });
 }
@@ -54,4 +57,8 @@ fn status_icon() -> Option<Retained<NSImage>> {
     )?;
     image.setTemplate(true);
     Some(image)
+}
+
+fn install_main_menu(mtm: MainThreadMarker, target: &MenuTarget) {
+    NSApplication::sharedApplication(mtm).setMainMenu(Some(&build_main_menu(mtm, target)));
 }

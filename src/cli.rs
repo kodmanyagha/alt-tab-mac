@@ -11,6 +11,7 @@ pub enum Mode {
     Diagnose,
     RenderSettings(PathBuf),
     RenderPanel(PathBuf),
+    RenderDemo(PathBuf),
 }
 
 impl Mode {
@@ -18,7 +19,9 @@ impl Mode {
     pub fn log_target(&self) -> LogTarget {
         match self {
             Mode::App => LogTarget::StderrAndFile,
-            Mode::Diagnose | Mode::RenderSettings(_) | Mode::RenderPanel(_) => LogTarget::StderrOnly,
+            Mode::Diagnose | Mode::RenderSettings(_) | Mode::RenderPanel(_) | Mode::RenderDemo(_) => {
+                LogTarget::StderrOnly
+            }
         }
     }
 }
@@ -37,6 +40,9 @@ fn parse_args(args: &[String]) -> Mode {
     }
     if let Some(dir) = value_after(args, "--render-panel") {
         return Mode::RenderPanel(dir);
+    }
+    if let Some(dir) = value_after(args, "--render-demo") {
+        return Mode::RenderDemo(dir);
     }
     Mode::App
 }

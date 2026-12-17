@@ -1,3 +1,5 @@
+<p align="center"><img src="packaging/icon/AppIcon.png" width="128" alt="alt-tab-mac ikonu"></p>
+
 # alt-tab-mac
 
 [English](README.md) | **Türkçe**
@@ -13,6 +15,18 @@ macOS için hızlı, **pencere tabanlı** geçiş uygulaması. Rust ile sıfırd
 - **Hafif:** Boştayken işlemci ≈ %0, bellek ~15 MB.
 - Intel ve Apple Silicon tek uygulamada, macOS 11 Big Sur ve sonrası.
 - Türkçe ve İngilizce arayüz.
+
+<p align="center"><img src="docs/images/icons.gif" alt="İkon stilinde geçiş paneli, seçim pencereden pencereye geçiyor"></p>
+
+## Ekran görüntüleri
+
+| Uygulama ikonlu önizlemeler | Liste |
+|-----------------------------|-------|
+| <img src="docs/images/previews.gif" alt="Önizleme stili"> | <img src="docs/images/list.gif" alt="Liste stili"> |
+
+| Dikey yerleşim | İzinler sekmesi |
+|----------------|-----------------|
+| <img src="docs/images/vertical.gif" alt="Dikey yerleşim"> | <img src="docs/images/permissions.png" alt="Ayarlar penceresinin İzinler sekmesi"> |
 
 ## Özellikler
 
@@ -66,10 +80,15 @@ xattr -dr com.apple.quarantine /Applications/alt-tab-mac.app
 
 ### İzinler
 
+Ayarlardaki **İzinler** sekmesi iki izni de anlatır, Sistem Ayarları'nın doğru sayfasını
+açar ve her birinin verilip verilmediğini canlı olarak gösterir. İlk açılışta ayarlar bu
+sekmede açılır; sonradan menü çubuğu simgesi → **İzinler…** ile ulaşılabilir.
+
 - **Erişilebilirlik** (zorunlu): Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik.
   İzin verildiği anda uygulama çalışmaya başlar.
 - **Ekran Kaydı** (sadece önizleme stilleri için): Sistem Ayarları → Gizlilik ve
-  Güvenlik → Ekran ve Sistem Ses Kaydı. İzni verdikten sonra uygulamayı yeniden başlatın.
+  Güvenlik → Ekran ve Sistem Ses Kaydı. İzni verdikten sonra uygulamayı yeniden başlatın
+  (İzinler sekmesinde **Uygulamayı yeniden başlat** butonu var).
   İzin yoksa önizleme yerine uygulama ikonu gösterilir.
 
 ## Ayarlar
@@ -94,6 +113,8 @@ logları için kullandığı klasördür; Konsol (Console.app) uygulaması da bu
 ## Derleme
 
 ```sh
+scripts/make-icon.sh          # packaging/icon/AppIcon.svg değişince .icns ve README görselini yeniden üretir
+scripts/make-demo-gifs.sh     # docs/images/ altındaki README GIF'lerini ve görüntülerini yeniden üretir
 scripts/create-dev-cert.sh    # bir kez: yerel imza sertifikası (izinler her derlemede sıfırlanmasın)
 scripts/bundle.sh             # universal .app → target/alt-tab-mac.app
 scripts/bundle.sh --native    # sadece bu makinenin mimarisi (daha hızlı)
@@ -107,6 +128,8 @@ Hata ayıklama:
 - `alt-tab-mac --render-settings <klasör>` / `--render-panel <klasör>`: ayarlar
   sekmelerini ya da paneli ekranda göstermeden PNG olarak kaydeder (`ALT_TAB_LANG=tr|en`
   dili seçer)
+- `alt-tab-mac --render-demo <klasör>`: paneli uydurma pencerelerle, her seçim adımı için
+  bir PNG olarak kaydeder (`scripts/make-demo-gifs.sh` bunu kullanır)
 
 ## Sürüm yayınlama
 

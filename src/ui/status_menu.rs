@@ -21,6 +21,11 @@ define_class!(
             crate::ui::settings::open(self.mtm());
         }
 
+        #[unsafe(method(openPermissions:))]
+        fn open_permissions(&self, _sender: Option<&AnyObject>) {
+            crate::ui::settings::open_permissions(self.mtm());
+        }
+
         #[unsafe(method(openConfig:))]
         fn open_config(&self, _sender: Option<&AnyObject>) {
             let path = config::config_path();
@@ -46,6 +51,7 @@ impl MenuTarget {
 pub fn build_menu(mtm: MainThreadMarker, target: &MenuTarget) -> Retained<NSMenu> {
     let menu = NSMenu::new(mtm);
     menu.addItem(&menu_item(mtm, t(Key::MenuSettings), ",", Some(sel!(openSettings:)), Some(target)));
+    menu.addItem(&menu_item(mtm, t(Key::MenuPermissions), "", Some(sel!(openPermissions:)), Some(target)));
     menu.addItem(&NSMenuItem::separatorItem(mtm));
     menu.addItem(&menu_item(mtm, t(Key::MenuOpenConfig), "", Some(sel!(openConfig:)), Some(target)));
     menu.addItem(&menu_item(mtm, t(Key::MenuReloadConfig), "", Some(sel!(reloadConfig:)), Some(target)));
@@ -54,7 +60,7 @@ pub fn build_menu(mtm: MainThreadMarker, target: &MenuTarget) -> Retained<NSMenu
     menu
 }
 
-fn menu_item(
+pub(super) fn menu_item(
     mtm: MainThreadMarker,
     title: &str,
     key: &str,

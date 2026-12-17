@@ -53,6 +53,11 @@ thread_local! {
     static CONTROLLER: RefCell<Option<AppController>> = const { RefCell::new(None) };
 }
 
+/// `false` until Accessibility is granted and the services have started.
+pub fn is_installed() -> bool {
+    CONTROLLER.with_borrow(Option::is_some)
+}
+
 /// Access to the controller on the main thread.
 pub fn with_controller<R>(f: impl FnOnce(&mut AppController) -> R) -> Option<R> {
     CONTROLLER.with_borrow_mut(|c| c.as_mut().map(f))

@@ -26,6 +26,7 @@ fn main() {
         Mode::Diagnose => diagnose::run(),
         Mode::RenderSettings(dir) => ui::settings::snapshot::render_all(main_thread(), &dir),
         Mode::RenderPanel(dir) => ui::panel_snapshot::render_all(main_thread(), &dir),
+        Mode::RenderDemo(dir) => ui::demo::render_all(main_thread(), &dir),
     }
 }
 

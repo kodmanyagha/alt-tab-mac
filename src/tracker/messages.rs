@@ -13,6 +13,7 @@ pub enum Msg {
     SpaceChanged,
     ScreensChanged(Vec<ScreenInfo>),
     Touch(WindowId),
-    SelfWindow(Option<WindowInfo>),
+    SelfWindowShown(WindowInfo),
+    SelfWindowClosed(WindowId),
     Reconcile,
 }
