@@ -208,54 +208,74 @@ runtime with `respondsToSelector` / version checks / `dlsym`:
 This order makes sure the *right* window of the app comes to the front.
 
 ### 5.6 Permissions
-- **Accessibility:** required (event tap + AX). A guide screen is shown on first launch.
-- **Screen Recording:** only for the preview style. Without it, the icon style is used.
+- **Accessibility:** required (event tap + AX). Without it, the settings window opens on its
+  **Permissions** tab on launch; the tab explains both permissions, opens the right page of
+  System Settings and shows the status live. Settings changed before the permission is granted
+  are saved, and the services start with them.
+- **Screen Recording:** only for the preview styles. Without it, the app icon is shown instead
+  of the preview. Requesting it also touches ScreenCaptureKit, because newer macOS versions only
+  list an app in System Settings after it has used ScreenCaptureKit. It takes effect after a
+  restart (the Permissions tab has a **Restart app** button).
+- While one of its windows is open, the app is in the Dock with a main menu, so System Settings'
+  "Quit & Reopen" and ⌘Tab in the system switcher work for it; it leaves the Dock when its last
+  window closes.
 
 ---
 
 ## 6. Technology
 
-- **Rust (stable)** + the `objc2` ecosystem:
-  - `objc2`, `objc2-foundation`, `objc2-app-kit`, `objc2-quartz-core`
-  - `objc2-core-graphics`, `objc2-core-foundation`, `objc2-application-services` (AX)
-  - `objc2-screen-capture-kit` (weak link), `block2`, `dispatch2`
-- C APIs such as the event tap, AX and CGS through hand-written `extern "C"` FFI where needed
-- `serde` + `toml` (settings), `log` + `oslog` (logs visible in Console.app)
-- A single Rust binary; the `.app` bundle is created by a script. Not shown in the Dock (`LSUIElement`).
+- **Rust (stable, edition 2024)** + the `objc2` ecosystem: `objc2`, `objc2-foundation`,
+  `objc2-app-kit`, `objc2-core-foundation`, `objc2-core-graphics`, `objc2-quartz-core` (only the
+  features in use), `block2`, `dispatch2`.
+- C APIs (event tap, AX, SkyLight/CGS, Carbon key names) through hand-written `extern "C"` FFI;
+  private and newer symbols are loaded with `dlsym`. ScreenCaptureKit is used through the
+  Objective-C runtime (no extra crate).
+- `serde` + `toml` (settings), `parking_lot` (locks without poisoning).
+- Logging with `tracing` + `tracing-subscriber`, written by a background thread
+  (`tracing-appender`) to `~/Library/Logs/alt-tab-mac.log`; the level (errors only by default)
+  can be changed in the settings at runtime and the file keeps the newest 2000 lines.
+- Every dependency is pinned to an exact version (`=x.y.z`).
+- Code follows `AGENTS.md` (small functions, no `unwrap`/`expect` outside startup, `// SAFETY:`
+  on every `unsafe` block, tests inside the file).
+- A single Rust binary; the `.app` bundle is created by a script. Not shown in the Dock
+  (`LSUIElement`) except while one of its windows is open.
 
 ### Module layout
 ```
 src/
-  main.rs              app startup, NSApplication
-  config.rs            settings (TOML), defaults, validation, shortcut definitions
-  core/                ── platform-independent, unit-testable pure logic ──
-    model.rs           WindowInfo, AppInfo, WindowId, SpaceId, ScreenId
-    mru.rs             MRU ordering
-    filter.rs          scope filters (app/desktop/screen, minimized…)
+  main.rs, cli.rs      startup; modes: app, --diagnose, --render-settings, --render-panel, --render-demo
+  app.rs               starts the services once Accessibility is granted
+  config/              settings (TOML): general, appearance, shortcuts, window kinds, blacklist
+  core/                ── platform-independent, unit-tested pure logic ──
+    model.rs           WindowInfo, WindowId, Pid, SpaceId, Snapshot
+    mru.rs, sort.rs    recently-used order and the other sort orders
+    filter.rs          scope filters (app/desktop/screen, minimized, hidden, blacklist, window kinds)
+    window_kind.rs     window classification from the AX subrole and the window list
     switcher.rs        state machine (Idle → Armed → Shown → Commit/Cancel)
-    hotkey.rs          shortcut matching (modifier + physical key code)
-  macos/
-    event_tap.rs       CGEventTap, swallowing keys, taking over ⌘Tab
-    keyboard.rs        keyboard type (ANSI/ISO/JIS), key names
-    ax.rs              AXUIElement wrappers, AXObserver, timeouts
-    workspace.rs       NSWorkspace notifications
-    window_list.rs     CGWindowListCopyWindowInfo
-    spaces.rs          SkyLight private API (dlsym, optional)
-    screens.rs         screens, screen-to-window matching
-    capture/           previews: sck.rs (14+), legacy.rs (11–13)
-    activate.rs        switching to a window
-    login_item.rs      launch at login (SMAppService / LaunchAgent)
-    permissions.rs     permission checks and guidance
-    os_version.rs      runtime version checks
-  cache.rs             WindowCache + background reconciler
+    hotkey.rs, input.rs, keys.rs   shortcut matching (modifier + physical key code), panel keys
+    grid_nav.rs, spaces.rs, screens.rs, …
+  tracker/             background thread: window cache (AX + CGWindowList), AX observers, MRU,
+                       reconcile, our own windows (self_window.rs), snapshot publishing
+  controller/          main thread: shortcut sessions, panel, thumbnails, health checks, settings
+  activator.rs         thread that focuses windows and runs window actions (W/M/Q/H)
+  thumbnails.rs        thread that captures previews
+  logging/             tracing setup, background writer, log file trimming, log level
+  i18n/                Turkish and English texts (a missing translation is a compile error)
+  macos/               platform layer: ax/, capture/ (sck 14+, legacy 11–13), ffi/, login_item/,
+                       event_tap, window_list, spaces (SkyLight), focus, permissions,
+                       system_settings, system_shortcuts, relaunch, workspace, finder, …
   ui/
-    panel.rs           NSPanel, layout (grid), view pool
-    item_view.rs       item (preview/icon/title, selection highlight)
-    theme.rs           colors, materials
-    status_item.rs     menu bar
-    settings/          settings window, shortcut recorder
-scripts/
-  bundle.sh            universal build + .app + signing
+    panel.rs, item_view.rs, layout.rs, fit.rs, metrics.rs   the switcher panel
+    status_item.rs, status_icon.rs, status_menu.rs, main_menu.rs   menu bar icon and menus
+    own_window.rs      our windows in the switcher list and in the Dock
+    settings/          settings window: tabs/ (General, Shortcuts, Appearance, Windows,
+                       Permissions, About), widgets/, shortcut recorder
+    demo/              made-up windows for the README GIFs (--render-demo)
+examples/window_zoo/   opens one window of every kind, for checking the window rules
+scripts/               bundle.sh, release.sh, update-cask.sh, create-dev-cert.sh,
+                       make-icon.sh, make-demo-gifs.sh (+ Swift helpers for SVG and GIF)
+packaging/             Info.plist, icon/ (AppIcon.svg → .icns), homebrew/ cask template
+docs/images/           README GIFs and screenshots
 ```
 
 ---
@@ -286,7 +306,7 @@ scripts/
 - [x] In-panel actions (W/M/Q/H), mouse support
 
 ### Phase 3: Settings and appearance
-- [x] Settings window (AppKit, 5 tabs: General, Shortcuts, Appearance, Windows, About)
+- [x] Settings window (AppKit, 6 tabs: General, Shortcuts, Appearance, Windows, Permissions, About)
   - shortcut list (add/remove/enable/disable), shortcut recorder
   - scope and style per shortcut
   - panel action keys (W/M/Q/H) can be changed
@@ -295,7 +315,8 @@ scripts/
       (recently used / app name / grouped by app)
 - [x] **Screen the panel appears on:** the active window's screen, the mouse's screen, the
       main screen, all screens (synchronized panels), a screen chosen by name
-- [x] **Window kinds** (3.A): dialogs / blocking dialogs / floating panels are configurable
+- [x] **Window kinds** (3.A): measured with `examples/window_zoo`; dialogs are always listed,
+      floating panels can be hidden
 - [x] Blacklist (picked from running apps, stored by bundle id)
 - [x] Show/hide the menu bar icon; when hidden, opening the app again opens the settings
 - [x] Launch at login (13+ `SMAppService`, 11–12 LaunchAgent; the state is read from macOS)
@@ -308,9 +329,10 @@ scripts/
 - [x] Title lines (1–3, the last line is truncated with "…")
 - [x] Vertical orientation: items stacked, image at half size, title on the right
 - [x] Orientation (horizontal / vertical), icon size, item padding, item spacing, font family and size
-- [ ] Badge on the main window while its blocking dialog is hidden (3.A Step 4): postponed
+- [ ] ~~Badge on the main window while its blocking dialog is hidden~~: not needed any more,
+      blocking dialogs are always listed
 - [ ] Quick settings in the menu bar menu (only "Settings…" for now)
-- [ ] Panel not fitting on screen with many windows (scrolling / shrinking): Phase 4
+- [x] Panel not fitting on screen with many windows: the items shrink step by step (Phase 4)
 
 #### 3.A Window kinds
 
@@ -319,27 +341,31 @@ window. A table is built from real apps (Finder "Get Info", TextEdit Fonts, PhpS
 Safari Web Inspector, Xcode, Electron apps). The classification is based on this data, not on
 guesses.
 
-**Step 2: Classify (`core/window_kind.rs`, pure, testable).**
+**Step 2: Classify (`core/window_kind.rs`, pure, testable).** The rules were checked against
+`examples/window_zoo`, which opens one window of every kind; `--diagnose` prints how macOS
+reports each window and whether it is listed.
 
-| Kind | Detection (AX) | Example | Default |
-|------|----------------|---------|---------|
-| Standard window | `AXStandardWindow` | documents, Finder "Get Info" | show |
-| Non-blocking dialog | `AXDialog`, `AXModal = false` | "About", some alerts | show |
-| Blocking dialog | `AXDialog` / standard, `AXModal = true` | PhpStorm Settings | hide (badge on the main window) |
-| Floating panel | `AXFloatingWindow`, `AXSystemFloatingWindow` | Fonts, Colors, palettes | hide |
-| Sheet | `AXSheet` (child of the window) | Save / Print | never a separate item |
-| Other / unknown | other subroles | tooltips, pop-up menus | hide |
+| Kind | Detection | Example | Listed |
+|------|-----------|---------|--------|
+| Standard window | `AXStandardWindow` | documents, Finder "Get Info" | always |
+| Self-drawn window | `AXUnknown`, ≥ 200×100 pt, opaque, not modal | Blackmagic Disk Speed Test | always |
+| Dialog | `AXDialog`, `AXSystemDialog` | "About", non-activating panels | always |
+| Blocking dialog | `AXDialog` / standard, `AXModal = true` | PhpStorm Settings, app-modal alerts | always |
+| Floating panel | `AXFloatingWindow`, `AXSystemFloatingWindow` | Fonts, Colors, HUD panels | by default (can be hidden) |
+| Small or transparent frameless window | `AXUnknown`, small or alpha < 0.99 | widgets, screen overlays | never |
+| Sheet / background tab | not reported as separate windows | Save / Print, inactive tabs | never |
 
-**Step 3: Settings.** A global `[window_kinds]` section (not per shortcut; maybe later if needed):
+Window layers (from `CGWindowList`): normal (0), floating (3: floating panels, always-on-top
+windows) and modal panel (8: app-modal alerts) are listed. The menu bar (25), pop-up menus (101),
+our switcher panel and system overlays are on higher layers and never listed.
+
+Dialogs are always listed because macOS also reports minimized windows as dialogs.
+
+**Step 3: Settings.** A global `[window_kinds]` section with one switch:
 ```toml
 [window_kinds]
-dialogs = true            # non-blocking dialogs
-modal_dialogs = false     # dialogs that block their main window
-floating_panels = false   # Fonts, Colors, etc.
+floating_panels = true    # Fonts, Colors, tool palettes
 ```
-
-**Step 4: Badge.** A hidden blocking dialog is indicated by a small mark on its main window's
-item; selecting that item brings the dialog to the front.
 
 #### 3.B Settings window technology
 
@@ -371,9 +397,40 @@ item; selecting that item brings the dialog to the front.
   - Homebrew cask template + `scripts/update-cask.sh`
   - GitHub Actions: `ci.yml` (fmt, clippy -D warnings, test, universal .app), `release.yml` (v* tag → GitHub Release)
 - [ ] Later: Developer ID signing + notarization, automatic updates
-- [ ] Project files:
-  - README, screenshots
-  - contribution guide, CLA bot
+- [x] README in English and Turkish, with GIFs and screenshots
+- [ ] Contribution guide, CLA bot
+
+### Phase 5: Polish and first releases
+- [x] Code standards: `AGENTS.md` (and `CLAUDE.md` pointing to it); the code was brought in line
+      (tracing, no `unwrap`, `// SAFETY:` comments, tests inside the files, no globs, …)
+- [x] Logging: background writer, level in the settings (errors only by default), "Show log file
+      in Finder", file trimmed to the newest 2000 lines; `parking_lot` locks; exact versions
+- [x] App icon (`packaging/icon/AppIcon.svg`, `scripts/make-icon.sh`) and a matching one-color
+      menu bar icon drawn in code
+- [x] Permissions tab (replaces a separate setup window), opened on first launch without
+      Accessibility and from the menu → Permissions…
+- [x] The app shows in the Dock with a main menu while one of its windows is open; every own
+      window (settings) appears in the switcher list
+- [x] README GIFs rendered from made-up windows (`--render-demo`, `scripts/make-demo-gifs.sh`)
+- [x] Window rules reworked with `examples/window_zoo` (3.A): self-drawn windows, always-on-top
+      windows and floating panels listed, overlays hidden
+- [x] Releases: v0.2.0 published on GitHub (universal zip, dmg, SHA256SUMS, Homebrew cask);
+      v0.1.0 was removed together with the donation details that should not have been public
+- [x] All git operations as kodmanyagha (`kodmanyagha@gmail.com`); no Claude attribution in
+      commits
+
+### Next
+- [ ] **Developer ID + notarization:** an ad-hoc signed update is a different app for macOS, so
+      users have to grant Accessibility again after every update; also removes the
+      "unidentified developer" warning
+- [ ] Type to search in the panel (filter by window title or app name)
+- [ ] Quick settings in the menu bar menu (style, theme, mouse selection)
+- [ ] Close/minimize buttons on hover in the panel
+- [ ] Homebrew tap repository (`kodmanyagha/homebrew-tap`), updated by the release workflow
+- [ ] Full-screen games that put their window on the menu bar layer: list menu-bar-layer
+      windows that cover a whole screen, after checking a real game with `--diagnose`
+- [ ] Update check (opt-in, no telemetry)
+- [ ] Integration tests in `tests/`
 
 ---
 
@@ -398,6 +455,9 @@ item; selecting that item brings the dialog to the front.
 | The event tap cannot receive keys while Secure Input (password fields) is on | The shortcut does not work at that moment | macOS limitation; documented |
 | Some apps answer AX slowly or incorrectly | The list may be incomplete or stale | Timeouts, cross-checking with CGWindowList, periodic reconcile |
 | `⌘Tab` takeover: if the event tap is disabled, the system switcher comes back | Temporary inconsistency | Tap health is monitored, automatic re-enabling |
+| Ad-hoc signed releases are a new app for macOS after every update | Users re-grant Accessibility after each update | Developer ID signing (see "Next") |
+| Overlay apps that draw an opaque but empty window | Such a window may appear in the list | Per-app rule once one is found |
+| Full-screen games on the menu bar layer or with exclusive display capture | The game is missing from the list | Check a real game with `--diagnose` (see "Next") |
 
 ---
 
