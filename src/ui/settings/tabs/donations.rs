@@ -11,23 +11,23 @@ use objc2_foundation::NSString;
 use crate::i18n::{Key, t};
 use crate::ui::settings::widgets::{button_with_sender, field, fieldset, hstack, note, two_columns};
 
-enum Name {
-    Raw(&'static str),
-    Translated(Key),
+struct Donation {
+    network: &'static str,
+    address: &'static str,
 }
 
-const DONATIONS: [(Name, &str); 4] = [
-    (Name::Raw("Bitcoin (BTC)"), "bc1qnac4z5363m5ke937gqlkn69jfhcqqz9uv85drv"),
-    (Name::Raw("Ethereum (ETH, USDT...)"), "0xa3Ecccc8A958309519659f0d317A0B5eEEd43a26"),
-    (Name::Raw("Solana (SOL)"), "A6Q6aYPihLpvZhBvgXbFhxeXVTVb9T5t5jnciJEJ5RXB"),
-    (Name::Raw("TRON (TRX, USDT...)"), "TXt2esaLDc7rebiPCC2SUPaqrbao1NnGab"),
+const DONATIONS: [Donation; 4] = [
+    Donation { network: "Bitcoin (BTC)", address: "bc1qnac4z5363m5ke937gqlkn69jfhcqqz9uv85drv" },
+    Donation { network: "Ethereum (ETH, USDT...)", address: "0xa3Ecccc8A958309519659f0d317A0B5eEEd43a26" },
+    Donation { network: "Solana (SOL)", address: "A6Q6aYPihLpvZhBvgXbFhxeXVTVb9T5t5jnciJEJ5RXB" },
+    Donation { network: "TRON (TRX, USDT...)", address: "TXt2esaLDc7rebiPCC2SUPaqrbao1NnGab" },
 ];
 
 const LOW_HUGGING: f32 = 1.0;
 
 pub fn donations_fieldset(mtm: MainThreadMarker) -> Retained<NSView> {
     let intro = note(mtm, t(Key::DonateNote));
-    let rows: Vec<Retained<NSView>> = DONATIONS.iter().map(|(name, value)| donation_row(mtm, name, value)).collect();
+    let rows: Vec<Retained<NSView>> = DONATIONS.iter().map(|donation| donation_row(mtm, donation)).collect();
     let half = rows.len().div_ceil(2);
     let left: Vec<&NSView> = rows[..half].iter().map(|r| &**r).collect();
     let right: Vec<&NSView> = rows[half..].iter().map(|r| &**r).collect();
@@ -35,15 +35,12 @@ pub fn donations_fieldset(mtm: MainThreadMarker) -> Retained<NSView> {
     fieldset(mtm, t(Key::Donate), &[&intro, &columns])
 }
 
-/// Name on top; address and "Copy" button below.
-fn donation_row(mtm: MainThreadMarker, name: &Name, value: &'static str) -> Retained<NSView> {
-    let title = match name {
-        Name::Raw(text) => text,
-        Name::Translated(key) => t(*key),
-    };
+/// Network name on top; address and "Copy" button below.
+fn donation_row(mtm: MainThreadMarker, donation: &Donation) -> Retained<NSView> {
+    let value = donation.address;
     let address = address_label(mtm, value);
     let copy = button_with_sender(mtm, t(Key::Copy), move |b| copy_to_clipboard(value, b));
-    field(mtm, title, &hstack(mtm, &[&address, &copy]))
+    field(mtm, donation.network, &hstack(mtm, &[&address, &copy]))
 }
 
 /// Selectable, in a monospaced font; long addresses wrap.
