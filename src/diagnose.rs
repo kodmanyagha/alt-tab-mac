@@ -15,7 +15,7 @@ pub fn run() {
     println!("Active desktops         : {:?}", spaces::active_spaces());
     let windows = list_windows();
     print_windows(&windows);
-    print_ax_windows();
+    print_ax_windows(&windows);
     try_capture(&windows);
 }
 
@@ -28,28 +28,30 @@ fn print_windows(windows: &[CgWindow]) {
 }
 
 /// AX windows of the apps and their kinds (for window classification).
-fn print_ax_windows() {
+fn print_ax_windows(windows: &[CgWindow]) {
     println!("AX windows:");
     for app in workspace::running_apps() {
         let Some(element) = AxElement::application(app.pid.0) else { continue };
         element.set_timeout(0.5);
         for w in element.windows() {
-            print_ax_window(&app.name, &w);
+            print_ax_window(&app.name, &w, windows);
         }
     }
 }
 
-fn print_ax_window(app: &str, w: &AxElement) {
+fn print_ax_window(app: &str, w: &AxElement, windows: &[CgWindow]) {
     let subrole = w.subrole();
     let modal = w.is_modal();
+    let id = w.window_id();
+    let frame = windows.iter().find(|cg| Some(cg.id.0) == id).map(|cg| &cg.frame);
     println!(
         "  {:<18} id={:<6} role={:<10} subrole={:<24} modal={:<5} kind={:<13?} {:?}",
         app,
-        w.window_id().map_or("-".into(), |id| id.to_string()),
+        id.map_or("-".into(), |id| id.to_string()),
         w.role().unwrap_or_default(),
         subrole.clone().unwrap_or_default(),
         modal,
-        classify(subrole.as_deref(), modal),
+        classify(subrole.as_deref(), modal, frame),
         w.title().unwrap_or_default(),
     );
 }

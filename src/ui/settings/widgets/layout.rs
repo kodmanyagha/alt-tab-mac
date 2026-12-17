@@ -14,6 +14,8 @@ use super::flipped_clip::FlippedClipView;
 const FIELDSET_INSET: f64 = 12.0;
 const COLUMN_GAP: f64 = 16.0;
 const HUG_CONTENT: f32 = 750.0;
+/// Below the labels' compression resistance (750), so a box grows instead of squeezing its text.
+const FIT_CONTENT: f32 = 500.0;
 
 /// Stacks views vertically; each one takes the full width of the stack.
 pub fn vstack(mtm: MainThreadMarker, views: &[&NSView], spacing: f64) -> Retained<NSStackView> {
@@ -54,6 +56,11 @@ pub fn two_columns(mtm: MainThreadMarker, left: &[&NSView], right: &[&NSView]) -
     row
 }
 
+/// For boxes side by side: the shorter one grows to the taller one's height.
+pub fn match_heights(first: &NSView, second: &NSView) {
+    first.heightAnchor().constraintEqualToAnchor(&second.heightAnchor()).setActive(true);
+}
+
 /// A rounded box with a light background that takes its size from its content.
 pub fn card(mtm: MainThreadMarker, content: &NSView) -> Retained<NSView> {
     let container = NSView::initWithFrame(NSView::alloc(mtm), NSRect::ZERO);
@@ -68,8 +75,19 @@ pub fn card(mtm: MainThreadMarker, content: &NSView) -> Retained<NSView> {
     content.setTranslatesAutoresizingMaskIntoConstraints(false);
     pin_horizontally(content, &container, FIELDSET_INSET);
     content.topAnchor().constraintEqualToAnchor_constant(&container.topAnchor(), FIELDSET_INSET).setActive(true);
-    content.bottomAnchor().constraintEqualToAnchor_constant(&container.bottomAnchor(), -FIELDSET_INSET).setActive(true);
+    pin_bottom(content, &container);
     container
+}
+
+/// The box is at least as tall as its content and, unless `match_heights` asks for more, exactly as tall.
+fn pin_bottom(content: &NSView, container: &NSView) {
+    content
+        .bottomAnchor()
+        .constraintLessThanOrEqualToAnchor_constant(&container.bottomAnchor(), -FIELDSET_INSET)
+        .setActive(true);
+    let fit = content.bottomAnchor().constraintEqualToAnchor_constant(&container.bottomAnchor(), -FIELDSET_INSET);
+    fit.setPriority(FIT_CONTENT);
+    fit.setActive(true);
 }
 
 /// Scrollable area for long tabs (shortcuts).

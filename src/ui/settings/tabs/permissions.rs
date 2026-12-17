@@ -12,7 +12,7 @@ use crate::config::Config;
 use crate::i18n::{Key, t};
 use crate::macos::system_settings::{self, PrivacyPane};
 use crate::macos::{capture, permissions, relaunch};
-use crate::ui::settings::widgets::{button, label, note, two_columns, vstack};
+use crate::ui::settings::widgets::{button, label, match_heights, note, two_columns, vstack};
 
 const SECTION_SPACING: f64 = 16.0;
 
@@ -52,11 +52,6 @@ pub fn refresh_status() {
         let summary = if trusted { Key::PermissionsReady } else { Key::PermissionsWaiting };
         status.summary.setStringValue(&NSString::from_str(t(summary)));
     });
-}
-
-/// The two cards sit side by side; the shorter one grows to the taller one's height.
-fn match_heights(first: &NSView, second: &NSView) {
-    first.heightAnchor().constraintEqualToAnchor(&second.heightAnchor()).setActive(true);
 }
 
 fn accessibility_card(mtm: MainThreadMarker) -> (Retained<NSView>, Retained<NSTextField>) {

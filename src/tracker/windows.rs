@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use crate::core::geometry::Rect;
 use crate::core::model::{Pid, WindowId, WindowInfo};
 use crate::core::window_kind::{WindowKind, classify};
 use crate::macos::ax::{AxElement, notification as n};
@@ -28,12 +29,12 @@ impl Tracker {
     }
 
     pub fn add_or_update_window(&mut self, pid: Pid, element: AxElement) -> Option<WindowId> {
-        let kind = kind_of(&element);
-        if kind == WindowKind::Other {
-            return None;
-        }
         let id = WindowId(element.window_id()?);
         if !self.is_normal_layer(id) {
+            return None;
+        }
+        let kind = kind_of(&element, self.cg.get(&id).map(|window| &window.frame));
+        if kind == WindowKind::Other {
             return None;
         }
         if let Some(existing) = self.windows.get_mut(&id) {
@@ -114,8 +115,8 @@ impl Tracker {
 
 /// Window kind (standard, dialog, panel…). Unknown kinds are never tracked; the others are tracked and the filter
 /// decides whether they are shown.
-fn kind_of(element: &AxElement) -> WindowKind {
-    classify(element.subrole().as_deref(), element.is_modal())
+fn kind_of(element: &AxElement, frame: Option<&Rect>) -> WindowKind {
+    classify(element.subrole().as_deref(), element.is_modal(), frame)
 }
 
 /// Title and minimized state are read from AX (CG titles need Screen Recording permission, AX does not).

@@ -16,6 +16,7 @@ pub mod panel_set;
 pub mod panel_snapshot;
 mod png;
 pub mod settings;
+mod status_icon;
 pub mod status_item;
 mod status_menu;
 mod theme;

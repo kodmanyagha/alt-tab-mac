@@ -7,4 +7,4 @@ mod layout;
 
 pub use controls::{button, button_with_sender, checkbox, label, note, popup};
 pub use fields::{choice_field, choice_field_raw, field, popup_field};
-pub use layout::{fieldset, hstack, scroll, two_columns, vstack};
+pub use layout::{fieldset, hstack, match_heights, scroll, two_columns, vstack};
