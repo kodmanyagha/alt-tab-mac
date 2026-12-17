@@ -401,7 +401,7 @@ floating_panels = true    # Fonts, Colors, tool palettes
 - [ ] Contribution guide, CLA bot
 
 ### Phase 5: Polish and first releases
-- [x] Code standards: `AGENTS.md` (and `CLAUDE.md` pointing to it); the code was brought in line
+- [x] Code standards: `AGENTS.md`; the code was brought in line
       (tracing, no `unwrap`, `// SAFETY:` comments, tests inside the files, no globs, …)
 - [x] Logging: background writer, level in the settings (errors only by default), "Show log file
       in Finder", file trimmed to the newest 2000 lines; `parking_lot` locks; exact versions
@@ -416,8 +416,7 @@ floating_panels = true    # Fonts, Colors, tool palettes
       windows and floating panels listed, overlays hidden
 - [x] Releases: v0.2.0 published on GitHub (universal zip, dmg, SHA256SUMS, Homebrew cask);
       v0.1.0 was removed together with the donation details that should not have been public
-- [x] All git operations as kodmanyagha (`kodmanyagha@gmail.com`); no Claude attribution in
-      commits
+- [x] All git operations as kodmanyagha (`kodmanyagha@gmail.com`)
 
 ### Next
 - [ ] **Developer ID + notarization:** an ad-hoc signed update is a different app for macOS, so
