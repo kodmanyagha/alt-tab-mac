@@ -104,12 +104,11 @@ pub fn text(key: Key) -> &'static str {
         ThreeLines => "3 satır",
 
         WindowKinds => "Listede gösterilecek pencere türleri",
-        Dialogs => "Diyaloglar",
-        DialogsNote => "\"Bilgi Ver\" gibi bağımsız küçük pencereler.",
-        ModalDialogs => "Ana pencereyi kilitleyen diyaloglar",
-        ModalDialogsNote => "Ör. PhpStorm Ayarlar. Kapalıyken ana pencereye geçmek diyaloğu da öne getirir.",
         FloatingPanels => "Yüzen paneller",
         FloatingPanelsNote => "Yazı Tipleri, Renkler, araç paletleri.",
+        AlwaysListedNote => {
+            "Standart pencereler, her zaman üstte duran pencereler ve diyaloglar (ana pencereyi kilitleyenler dahil) her zaman listelenir."
+        }
         SheetsNote => "Pencereye yapışık ekranlar (Kaydet, Yazdır) hiçbir zaman ayrı öğe olarak görünmez.",
         Blacklist => "Kara liste",
         BlacklistNote => "Bu uygulamaların pencereleri hiç gösterilmez.",

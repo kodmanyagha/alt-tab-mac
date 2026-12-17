@@ -50,9 +50,12 @@ open source, now and forever.
   size, padding and spacing, font and font size, 1–3 title lines, sort order (recently
   used, app name, grouped by app), shown on the active window's screen, the mouse's
   screen, the main screen, a specific screen or all screens.
-- **Window types:** dialogs, dialogs that block their main window and floating panels
-  (Fonts, Colors…) can each be shown or hidden. Sheets (Save, Print) never appear as
-  separate items.
+- **Window types:** standard windows, always-on-top windows, dialogs (including the ones
+  that block their main window) and windows of apps that draw their own frame are always
+  listed. Floating panels (Fonts, Colors…) are listed by default and can be hidden.
+  Sheets (Save, Print), small widgets and partly transparent overlays never appear as
+  separate items. `cargo run --example window_zoo` opens one window of every kind for
+  testing.
 - **Blacklist** for apps that should never appear.
 - While the panel is open: `Tab` / `⇧Tab` / arrow keys to move, release the modifier or
   press `Enter` to switch, `Esc` to cancel, `W` close window, `M` minimize, `Q` quit app,

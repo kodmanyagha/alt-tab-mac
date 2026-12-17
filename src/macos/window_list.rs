@@ -12,17 +12,22 @@ use super::ffi::window_list::{
 use crate::core::geometry::Rect;
 use crate::core::model::{Pid, WindowId};
 
-const NORMAL_WINDOW_LAYER: i64 = 0;
+/// Window layers whose windows can be listed: normal windows (0), floating panels and always-on-top windows (3), and
+/// modal panels such as app-modal alerts (8). The menu bar, pop-up menus, our switcher panel and system overlays live
+/// on higher layers and are never listed.
+const LISTED_LAYERS: [i64; 3] = [0, 3, 8];
 
 #[derive(Clone, Debug)]
 pub struct CgWindow {
     pub id: WindowId,
     pub pid: Pid,
     pub frame: Rect,
+    /// 1.0 for opaque windows; overlays are often partly transparent.
+    pub alpha: f64,
     pub is_onscreen: bool,
 }
 
-/// Normal windows on all desktops, front to back (z-order).
+/// Windows on the listed layers on all desktops, front to back (z-order).
 pub fn list_windows() -> Vec<CgWindow> {
     let Some(array) = copy_window_info() else {
         return Vec::new();
@@ -40,7 +45,9 @@ fn copy_window_info() -> Option<CFRetained<CFArray>> {
 
 fn parse_window(dict: &CFDictionary<CFString, CFType>) -> Option<CgWindow> {
     // SAFETY: Window info key constants are immutable statics exported by CoreGraphics.
-    if get_i64(dict, unsafe { kCGWindowLayer })? != NORMAL_WINDOW_LAYER || is_transparent(dict) {
+    let layer = get_i64(dict, unsafe { kCGWindowLayer })?;
+    let alpha = get_alpha(dict);
+    if !LISTED_LAYERS.contains(&layer) || alpha == 0.0 {
         return None;
     }
     Some(CgWindow {
@@ -49,14 +56,15 @@ fn parse_window(dict: &CFDictionary<CFString, CFType>) -> Option<CgWindow> {
         // SAFETY: Window info key constants are immutable statics exported by CoreGraphics.
         pid: Pid(get_i64(dict, unsafe { kCGWindowOwnerPID })? as i32),
         frame: get_bounds(dict)?,
+        alpha,
         // SAFETY: Window info key constants are immutable statics exported by CoreGraphics.
         is_onscreen: get(dict, unsafe { kCGWindowIsOnscreen }).and_then(|v| cf::to_bool(&v)).unwrap_or(false),
     })
 }
 
-fn is_transparent(dict: &CFDictionary<CFString, CFType>) -> bool {
+fn get_alpha(dict: &CFDictionary<CFString, CFType>) -> f64 {
     // SAFETY: Window info key constants are immutable statics exported by CoreGraphics.
-    get(dict, unsafe { kCGWindowAlpha }).and_then(|v| cf::to_f64(&v)) == Some(0.0)
+    get(dict, unsafe { kCGWindowAlpha }).and_then(|v| cf::to_f64(&v)).unwrap_or(1.0)
 }
 
 fn get_bounds(dict: &CFDictionary<CFString, CFType>) -> Option<Rect> {

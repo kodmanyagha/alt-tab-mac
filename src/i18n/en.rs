@@ -104,14 +104,11 @@ pub fn text(key: Key) -> &'static str {
         ThreeLines => "3 lines",
 
         WindowKinds => "Window types to show",
-        Dialogs => "Dialogs",
-        DialogsNote => "Small standalone windows such as \"Get Info\".",
-        ModalDialogs => "Dialogs that block their main window",
-        ModalDialogsNote => {
-            "E.g. PhpStorm Settings. When off, switching to the main window also brings the dialog forward."
-        }
         FloatingPanels => "Floating panels",
         FloatingPanelsNote => "Fonts, Colors, tool palettes.",
+        AlwaysListedNote => {
+            "Standard windows, always-on-top windows and dialogs (including the ones that block their main window) are always listed."
+        }
         SheetsNote => "Sheets attached to a window (Save, Print) are never shown as separate items.",
         Blacklist => "Blacklist",
         BlacklistNote => "Windows of these apps are never shown.",

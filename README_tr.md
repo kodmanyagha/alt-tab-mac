@@ -50,9 +50,12 @@ macOS için hızlı, **pencere tabanlı** geçiş uygulaması. Rust ile sıfırd
   iç boşluk ve aralık, yazı tipi ve boyutu, 1–3 satır başlık, sıralama (son kullanılan,
   uygulama adı, uygulamalara göre gruplu); aktif pencerenin ekranında, farenin olduğu
   ekranda, ana ekranda, seçilen bir ekranda ya da tüm ekranlarda gösterim.
-- **Pencere türleri:** diyaloglar, ana pencereyi kilitleyen diyaloglar ve yüzen paneller
-  (Yazı Tipleri, Renkler…) ayrı ayrı gösterilebilir ya da gizlenebilir. Pencereye yapışık
-  ekranlar (Kaydet, Yazdır) hiçbir zaman ayrı öğe olarak görünmez.
+- **Pencere türleri:** standart pencereler, her zaman üstte duran pencereler, diyaloglar
+  (ana pencereyi kilitleyenler dahil) ve çerçevesini kendisi çizen uygulamaların
+  pencereleri her zaman listelenir. Yüzen paneller (Yazı Tipleri, Renkler…) varsayılan
+  olarak listelenir ve gizlenebilir. Pencereye yapışık ekranlar (Kaydet, Yazdır), küçük
+  widget'lar ve yarı saydam katmanlar hiçbir zaman ayrı öğe olarak görünmez. Denemek için
+  `cargo run --example window_zoo` her türden birer pencere açar.
 - Hiç gösterilmeyecek uygulamalar için **kara liste**.
 - Panel açıkken: `Tab` / `⇧Tab` / ok tuşları ile gezinme, modifier'ı bırakınca ya da
   `Enter` ile geçiş, `Esc` ile iptal, `W` pencereyi kapat, `M` küçült, `Q` uygulamadan

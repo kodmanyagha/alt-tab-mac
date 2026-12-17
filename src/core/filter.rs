@@ -164,11 +164,11 @@ mod tests {
     }
 
     #[test]
-    fn floating_panels_hidden_by_default() {
+    fn floating_panels_listed_by_default() {
         let mut panel = window(2, 1, 0.0);
         panel.kind = WindowKind::FloatingPanel;
         let snap = snapshot(vec![window(1, 1, 0.0), panel]);
-        assert_eq!(ids(&filter_windows(&snap, &Scope::default(), &ctx(None))), vec![1]);
+        assert_eq!(ids(&filter_windows(&snap, &Scope::default(), &ctx(None))), vec![1, 2]);
     }
 
     #[test]

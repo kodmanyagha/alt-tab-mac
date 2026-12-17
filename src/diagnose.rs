@@ -2,7 +2,8 @@
 
 use std::time::Instant;
 
-use crate::core::window_kind::classify;
+use crate::config;
+use crate::core::window_kind::{WindowKinds, WindowShape, classify};
 use crate::macos::ax::AxElement;
 use crate::macos::capture::{self, CaptureTarget};
 use crate::macos::window_list::{CgWindow, list_windows};
@@ -29,29 +30,35 @@ fn print_windows(windows: &[CgWindow]) {
 
 /// AX windows of the apps and their kinds (for window classification).
 fn print_ax_windows(windows: &[CgWindow]) {
-    println!("AX windows:");
+    println!("AX windows (listed = on a listed window layer and its kind is enabled in the settings):");
+    let kinds = config::load_or_create().window_kinds;
     for app in workspace::running_apps() {
         let Some(element) = AxElement::application(app.pid.0) else { continue };
         element.set_timeout(0.5);
         for w in element.windows() {
-            print_ax_window(&app.name, &w, windows);
+            print_ax_window(&app.name, &w, windows, &kinds);
         }
     }
 }
 
-fn print_ax_window(app: &str, w: &AxElement, windows: &[CgWindow]) {
+/// `windows` holds only windows on the listed layers, so a window missing from it is never listed.
+fn print_ax_window(app: &str, w: &AxElement, windows: &[CgWindow], kinds: &WindowKinds) {
     let subrole = w.subrole();
     let modal = w.is_modal();
     let id = w.window_id();
-    let frame = windows.iter().find(|cg| Some(cg.id.0) == id).map(|cg| &cg.frame);
+    let shape =
+        windows.iter().find(|cg| Some(cg.id.0) == id).map(|cg| WindowShape { frame: cg.frame, alpha: cg.alpha });
+    let kind = classify(subrole.as_deref(), modal, shape.as_ref());
+    let listed = shape.is_some() && kinds.allows(kind);
     println!(
-        "  {:<18} id={:<6} role={:<10} subrole={:<24} modal={:<5} kind={:<13?} {:?}",
+        "  {:<18} id={:<6} role={:<10} subrole={:<24} modal={:<5} kind={:<13?} listed={:<5} {:?}",
         app,
         id.map_or("-".into(), |id| id.to_string()),
         w.role().unwrap_or_default(),
         subrole.clone().unwrap_or_default(),
         modal,
-        classify(subrole.as_deref(), modal, frame),
+        kind,
+        listed,
         w.title().unwrap_or_default(),
     );
 }

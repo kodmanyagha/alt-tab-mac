@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use crate::core::geometry::Rect;
 use crate::core::model::{Pid, WindowId, WindowInfo};
-use crate::core::window_kind::{WindowKind, classify};
+use crate::core::window_kind::{WindowKind, WindowShape, classify};
 use crate::macos::ax::{AxElement, notification as n};
 use crate::macos::window_list::list_windows;
 
@@ -30,10 +29,11 @@ impl Tracker {
 
     pub fn add_or_update_window(&mut self, pid: Pid, element: AxElement) -> Option<WindowId> {
         let id = WindowId(element.window_id()?);
-        if !self.is_normal_layer(id) {
+        if !self.is_listed_layer(id) {
             return None;
         }
-        let kind = kind_of(&element, self.cg.get(&id).map(|window| &window.frame));
+        let shape = self.cg.get(&id).map(|window| WindowShape { frame: window.frame, alpha: window.alpha });
+        let kind = kind_of(&element, shape.as_ref());
         if kind == WindowKind::Other {
             return None;
         }
@@ -46,9 +46,10 @@ impl Tracker {
         Some(id)
     }
 
-    /// Whether the window is on the normal application layer. Menu bar items, popovers and our switcher panel are on
-    /// other layers. If a newly opened window is not in the list yet, the list is refreshed once (< 1 ms).
-    fn is_normal_layer(&mut self, id: WindowId) -> bool {
+    /// Whether the window is on a layer whose windows can be listed (normal, floating, modal panel; see
+    /// `window_list`). Menu bar items, pop-up menus and our switcher panel are on other layers. If a newly opened
+    /// window is not in the list yet, the list is refreshed once (< 1 ms).
+    fn is_listed_layer(&mut self, id: WindowId) -> bool {
         if !self.cg.contains_key(&id) {
             self.cg = list_windows().into_iter().map(|w| (w.id, w)).collect();
         }
@@ -115,8 +116,8 @@ impl Tracker {
 
 /// Window kind (standard, dialog, panel…). Unknown kinds are never tracked; the others are tracked and the filter
 /// decides whether they are shown.
-fn kind_of(element: &AxElement, frame: Option<&Rect>) -> WindowKind {
-    classify(element.subrole().as_deref(), element.is_modal(), frame)
+fn kind_of(element: &AxElement, shape: Option<&WindowShape>) -> WindowKind {
+    classify(element.subrole().as_deref(), element.is_modal(), shape)
 }
 
 /// Title and minimized state are read from AX (CG titles need Screen Recording permission, AX does not).

@@ -18,18 +18,13 @@ pub fn build(mtm: MainThreadMarker, config: &Config) -> Retained<NSView> {
 }
 
 fn kinds_fieldset(mtm: MainThreadMarker, kinds: WindowKinds) -> Retained<NSView> {
-    let dialogs = checkbox(mtm, t(Key::Dialogs), kinds.dialogs, |v| update_config(|c| c.window_kinds.dialogs = v));
-    let dialogs_note = note(mtm, t(Key::DialogsNote));
-    let modal = checkbox(mtm, t(Key::ModalDialogs), kinds.modal_dialogs, |v| {
-        update_config(|c| c.window_kinds.modal_dialogs = v)
-    });
-    let modal_note = note(mtm, t(Key::ModalDialogsNote));
     let panels = checkbox(mtm, t(Key::FloatingPanels), kinds.floating_panels, |v| {
         update_config(|c| c.window_kinds.floating_panels = v)
     });
     let panels_note = note(mtm, t(Key::FloatingPanelsNote));
+    let always_note = note(mtm, t(Key::AlwaysListedNote));
     let sheet_note = note(mtm, t(Key::SheetsNote));
-    let items: [&NSView; 7] = [&dialogs, &dialogs_note, &modal, &modal_note, &panels, &panels_note, &sheet_note];
+    let items: [&NSView; 4] = [&panels, &panels_note, &always_note, &sheet_note];
     fieldset(mtm, t(Key::WindowKinds), &items)
 }
 

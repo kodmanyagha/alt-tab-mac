@@ -93,12 +93,9 @@ pub enum Key {
     ThreeLines,
 
     WindowKinds,
-    Dialogs,
-    DialogsNote,
-    ModalDialogs,
-    ModalDialogsNote,
     FloatingPanels,
     FloatingPanelsNote,
+    AlwaysListedNote,
     SheetsNote,
     Blacklist,
     BlacklistNote,
