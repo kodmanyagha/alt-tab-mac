@@ -17,6 +17,7 @@ pub mod notifications;
 pub mod os_version;
 pub mod permissions;
 pub mod relaunch;
+pub mod reopen;
 pub mod run_loop;
 pub mod screens;
 pub mod secure_input;

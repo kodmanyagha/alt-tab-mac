@@ -46,6 +46,7 @@ pub struct Scope {
     pub screens: ScreenScope,
     pub minimized: Visibility,
     pub hidden_apps: Visibility,
+    pub apps_without_windows: Visibility,
 }
 
 impl Default for Scope {
@@ -56,6 +57,7 @@ impl Default for Scope {
             screens: ScreenScope::All,
             minimized: Visibility::ShowAtEnd,
             hidden_apps: Visibility::ShowAtEnd,
+            apps_without_windows: Visibility::ShowAtEnd,
         }
     }
 }

@@ -46,6 +46,10 @@ open source, now and forever.
 - **Scope per shortcut:** all apps or the current app, all or the current desktop,
   all or the current screen; minimized windows and hidden apps can be shown, hidden or
   placed at the end.
+- **Apps without windows** (Mail, Safari… after their last window was closed) are listed
+  too, at the end by default, as in the system `⌘ Tab`. Choosing one opens it the way a
+  click on its Dock icon does. They are never shown for "current desktop" or "current
+  screen" scopes, and Finder is left out unless turned on under Windows.
 - **Panel:** horizontal or vertical layout, theme (system / light / dark), item and icon
   size, padding and spacing, font and font size, 1–3 title lines, sort order (recently
   used, app name, grouped by app), shown on the active window's screen, the mouse's

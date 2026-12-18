@@ -73,12 +73,28 @@ individually.
 | **Minimized windows** | Show / Hide / Put at the end |
 | **Hidden (⌘H) apps** | Show / Hide / Put at the end |
 | **Full-screen windows** | Show / Hide |
-| **Running apps without windows** | Show / Hide |
+| **Running apps without windows** | Show / Hide / Put at the end (default: at the end) |
 | **Sort order** | Recently used (MRU) / By app name / Grouped by app |
 | **Style** | Preview / Icon only / List (icon + title) |
 
-There is also a global **blacklist**: certain apps are never shown, or only their
-windowless state is hidden.
+There is also a global **blacklist**: certain apps are never shown. Finder without windows
+is left out unless "List Finder when it has no windows" is turned on (Windows tab).
+
+**Apps without windows** (done): Dock apps (`activationPolicy == .regular`, never our own
+app) with no listed window get one item, ID `WindowId::of_app_without_windows(pid)` (bit 31
+set, never a real window ID), kind `WindowKind::AppWithoutWindows`. Built from the tracker's
+cache when publishing, so the hotkey path stays query-free.
+- They are on no desktop and no screen: "current desktop/screen" scopes never show them.
+- Choosing one opens the app's bundle (`NSWorkspace openURL`), which sends a running app the
+  same "reopen" event as a Dock click, so Mail/Safari open a window. Plain activation would
+  only switch the menu bar.
+- An app without windows that comes to the front makes its item the focused one, so a
+  quick tap goes to the previous window.
+- Panel: app icon at half opacity, "App — no open windows" in the secondary label color.
+  `Q` and `H` work; `W` and `M` do nothing.
+- Known limits: a newly launched app shows as "no open windows" until its first window
+  appears; an app whose windows are only on another Space that we fail to find (see Phase
+  4) also shows as one.
 
 ### 3.3 Switching behavior
 - Lists **windows**, not apps (3 windows of the same app = 3 items).
@@ -419,6 +435,7 @@ floating_panels = true    # Fonts, Colors, tool palettes
 - [x] All git operations as kodmanyagha (`kodmanyagha@gmail.com`)
 
 ### Next
+- [x] Running apps without windows in the list (see 3.2)
 - [ ] **Developer ID + notarization:** an ad-hoc signed update is a different app for macOS, so
       users have to grant Accessibility again after every update; also removes the
       "unidentified developer" warning

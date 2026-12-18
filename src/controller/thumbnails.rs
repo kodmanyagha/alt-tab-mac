@@ -45,9 +45,10 @@ impl AppController {
     }
 }
 
-/// Windows on other desktops, minimized windows and windows of hidden apps cannot be captured.
+/// Windows on other desktops, minimized windows and windows of hidden apps cannot be captured; apps without windows
+/// have nothing to capture.
 fn is_capturable(w: &WindowInfo) -> bool {
-    w.is_on_active_space && !w.is_minimized && !w.is_app_hidden
+    w.is_on_active_space && !w.is_minimized && !w.is_app_hidden && !w.is_app_without_windows()
 }
 
 fn target(w: &WindowInfo) -> CaptureTarget {

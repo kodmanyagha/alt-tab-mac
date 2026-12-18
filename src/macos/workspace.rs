@@ -21,6 +21,8 @@ pub struct AppDesc {
     pub name: String,
     pub bundle_id: String,
     pub is_hidden: bool,
+    /// Shown in the Dock (not a menu bar app).
+    pub is_dock_app: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -57,6 +59,7 @@ fn describe(app: &NSRunningApplication) -> Option<AppDesc> {
         name: app.localizedName().map(|n| n.to_string()).unwrap_or_default(),
         bundle_id: app.bundleIdentifier().map(|b| b.to_string()).unwrap_or_default(),
         is_hidden: app.isHidden(),
+        is_dock_app: app.activationPolicy() == NSApplicationActivationPolicy::Regular,
     })
 }
 

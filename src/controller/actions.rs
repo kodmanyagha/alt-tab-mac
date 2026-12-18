@@ -10,12 +10,20 @@ impl AppController {
         let Some(id) = self.switcher.selected_id() else {
             return;
         };
+        if !self.applies_to(id, action) {
+            return;
+        }
         let _ = self.activator.send(Command::Act(id, action));
         if action.removes_window() {
             self.remove_from_session(&self.affected_windows(id, action));
         } else {
             self.mark_in_session(id, action);
         }
+    }
+
+    fn applies_to(&self, id: WindowId, action: WindowAction) -> bool {
+        let is_app_without_windows = self.session_windows.iter().any(|w| w.id == id && w.is_app_without_windows());
+        !is_app_without_windows || action.applies_to_app_without_windows()
     }
 
     /// Quitting an app removes all of that app's windows from the list.

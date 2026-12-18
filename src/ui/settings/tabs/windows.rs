@@ -22,9 +22,12 @@ fn kinds_fieldset(mtm: MainThreadMarker, kinds: WindowKinds) -> Retained<NSView>
         update_config(|c| c.window_kinds.floating_panels = v)
     });
     let panels_note = note(mtm, t(Key::FloatingPanelsNote));
+    let finder = checkbox(mtm, t(Key::FinderWithoutWindows), kinds.finder_without_windows, |v| {
+        update_config(|c| c.window_kinds.finder_without_windows = v)
+    });
     let always_note = note(mtm, t(Key::AlwaysListedNote));
     let sheet_note = note(mtm, t(Key::SheetsNote));
-    let items: [&NSView; 4] = [&panels, &panels_note, &always_note, &sheet_note];
+    let items: [&NSView; 5] = [&panels, &panels_note, &finder, &always_note, &sheet_note];
     fieldset(mtm, t(Key::WindowKinds), &items)
 }
 

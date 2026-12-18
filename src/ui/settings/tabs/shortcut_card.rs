@@ -35,8 +35,9 @@ pub fn build(mtm: MainThreadMarker, index: usize, s: &ShortcutConfig) -> Retaine
     let header = header_row(mtm, index, s);
     let keys = keys_field(mtm, index, s);
     let style = choice_field(mtm, Key::Style, &STYLES, s.style, move |v| update_shortcut(index, |s| s.style = v));
-    let [apps, spaces, screens, minimized, hidden] = scope_fields(mtm, index, s);
-    let columns = two_columns(mtm, &[&keys, &style, &minimized, &hidden], &[&apps, &spaces, &screens]);
+    let [apps, spaces, screens, minimized, hidden, without_windows] = scope_fields(mtm, index, s);
+    let left: [&NSView; 5] = [&keys, &style, &minimized, &hidden, &without_windows];
+    let columns = two_columns(mtm, &left, &[&apps, &spaces, &screens]);
     fieldset(mtm, &tf(Template::ShortcutTitle, index + 1), &[&header, &columns])
 }
 
@@ -58,7 +59,7 @@ fn keys_field(mtm: MainThreadMarker, i: usize, s: &ShortcutConfig) -> Retained<N
     field(mtm, t(Key::Keys), &recorder)
 }
 
-fn scope_fields(mtm: MainThreadMarker, i: usize, s: &ShortcutConfig) -> [Retained<NSView>; 5] {
+fn scope_fields(mtm: MainThreadMarker, i: usize, s: &ShortcutConfig) -> [Retained<NSView>; 6] {
     let sc = &s.scope;
     [
         choice_field(mtm, Key::Apps, &APPS, sc.apps, move |v| update_shortcut(i, |s| s.scope.apps = v)),
@@ -69,6 +70,9 @@ fn scope_fields(mtm: MainThreadMarker, i: usize, s: &ShortcutConfig) -> [Retaine
         }),
         choice_field(mtm, Key::HiddenApps, &VISIBILITY, sc.hidden_apps, move |v| {
             update_shortcut(i, |s| s.scope.hidden_apps = v)
+        }),
+        choice_field(mtm, Key::AppsWithoutWindows, &VISIBILITY, sc.apps_without_windows, move |v| {
+            update_shortcut(i, |s| s.scope.apps_without_windows = v)
         }),
     ]
 }

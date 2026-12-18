@@ -18,6 +18,9 @@ pub enum WindowKind {
     Dialog,
     ModalDialog,
     FloatingPanel,
+    /// Not a window: a running Dock app that has no windows, listed as one item so it can be reached as in the system
+    /// ⌘Tab.
+    AppWithoutWindows,
     Other,
 }
 
@@ -51,23 +54,25 @@ pub fn classify(subrole: Option<&str>, is_modal: bool, shape: Option<&WindowShap
 }
 
 /// Which window kinds the switcher lists. Dialogs (including the ones that block their main window) are always
-/// listed: macOS also reports minimized windows as dialogs.
+/// listed: macOS also reports minimized windows as dialogs. Whether apps without windows are listed is decided by each
+/// shortcut's scope; Finder, which almost never quits, is left out of them unless `finder_without_windows` is set.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct WindowKinds {
     pub floating_panels: bool,
+    pub finder_without_windows: bool,
 }
 
 impl Default for WindowKinds {
     fn default() -> Self {
-        Self { floating_panels: true }
+        Self { floating_panels: true, finder_without_windows: false }
     }
 }
 
 impl WindowKinds {
     pub fn allows(&self, kind: WindowKind) -> bool {
         match kind {
-            WindowKind::Standard | WindowKind::Dialog | WindowKind::ModalDialog => true,
+            WindowKind::Standard | WindowKind::Dialog | WindowKind::ModalDialog | WindowKind::AppWithoutWindows => true,
             WindowKind::FloatingPanel => self.floating_panels,
             WindowKind::Other => false,
         }
@@ -124,7 +129,7 @@ mod tests {
 
     #[test]
     fn dialogs_stay_listed_when_panels_are_turned_off() {
-        let kinds = WindowKinds { floating_panels: false };
+        let kinds = WindowKinds { floating_panels: false, ..WindowKinds::default() };
         assert!(kinds.allows(WindowKind::Dialog), "minimized windows report as dialogs and must stay listed");
         assert!(!kinds.allows(WindowKind::FloatingPanel), "the setting hides floating panels");
     }

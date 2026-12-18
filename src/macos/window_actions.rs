@@ -18,6 +18,22 @@ pub fn perform(action: WindowAction, pid: Pid, window: &AxElement, app: &AxEleme
     }
 }
 
+/// Actions on the list item of an app without windows. Closing and minimizing have no window to act on.
+pub fn perform_on_app(action: WindowAction, pid: Pid) {
+    let ok = match action {
+        WindowAction::HideApp => hide(pid),
+        WindowAction::QuitApp => quit(pid),
+        WindowAction::Close | WindowAction::Minimize => true,
+    };
+    if !ok {
+        tracing::warn!(action = ?action, pid = pid.0, "app action failed");
+    }
+}
+
+fn hide(pid: Pid) -> bool {
+    NSRunningApplication::runningApplicationWithProcessIdentifier(pid.0).is_some_and(|app| app.hide())
+}
+
 fn quit(pid: Pid) -> bool {
     NSRunningApplication::runningApplicationWithProcessIdentifier(pid.0).is_some_and(|app| app.terminate())
 }

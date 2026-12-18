@@ -5,8 +5,9 @@ use std::sync::mpsc::{self, Sender};
 use dispatch2::DispatchQueue;
 
 use crate::core::actions::WindowAction;
-use crate::core::model::WindowId;
+use crate::core::model::{Pid, WindowId};
 use crate::macos::focus::{FocusTarget, focus};
+use crate::macos::reopen::reopen_app;
 use crate::macos::window_actions;
 use crate::tracker::store::{FocusHandles, FocusRegistry, SnapshotStore};
 use crate::ui::own_window;
@@ -36,6 +37,10 @@ fn execute(command: Command, registry: &FocusRegistry, store: &SnapshotStore) {
         DispatchQueue::main().exec_async(move || own_window::on_command(command));
         return;
     }
+    if let Some(pid) = app_without_windows(command, store) {
+        execute_on_app(command, pid);
+        return;
+    }
     match command {
         Command::Focus(id) => activate(id, registry, store),
         Command::Act(id, action) => act(id, action, registry),
@@ -45,6 +50,19 @@ fn execute(command: Command, registry: &FocusRegistry, store: &SnapshotStore) {
 fn targets_own_window(command: Command, store: &SnapshotStore) -> bool {
     let (Command::Focus(id) | Command::Act(id, _)) = command;
     store.current().window(id).is_some_and(|w| w.pid.0 as u32 == std::process::id())
+}
+
+fn app_without_windows(command: Command, store: &SnapshotStore) -> Option<Pid> {
+    let (Command::Focus(id) | Command::Act(id, _)) = command;
+    store.current().window(id).filter(|w| w.is_app_without_windows()).map(|w| w.pid)
+}
+
+fn execute_on_app(command: Command, pid: Pid) {
+    match command {
+        Command::Focus(_) if !reopen_app(pid) => tracing::warn!(pid = pid.0, "app to switch to could not be opened"),
+        Command::Focus(_) => {}
+        Command::Act(_, action) => window_actions::perform_on_app(action, pid),
+    }
 }
 
 fn act(id: WindowId, action: WindowAction, registry: &FocusRegistry) {

@@ -27,6 +27,7 @@ impl Tracker {
             name: desc.name,
             bundle_id: desc.bundle_id,
             is_hidden: desc.is_hidden,
+            is_dock_app: desc.is_dock_app,
             element,
             observer: None,
             observe_attempts: 0,
@@ -64,6 +65,7 @@ impl Tracker {
 
     pub fn remove_app(&mut self, pid: Pid) {
         self.apps.remove(&pid);
+        self.mru.remove(WindowId::of_app_without_windows(pid));
         let ids: Vec<_> = self.windows.iter().filter(|(_, w)| w.info.pid == pid).map(|(&id, _)| id).collect();
         for id in ids {
             self.remove_window(id);
@@ -80,7 +82,8 @@ impl Tracker {
         }
     }
 
-    /// The focused window of the app coming to the front moves to the head of the MRU list.
+    /// The focused window of the app coming to the front moves to the head of the MRU list; an app without windows moves
+    /// its own list item there.
     pub fn activate_app(&mut self, pid: Pid) {
         self.frontmost = Some(pid);
         if is_self(pid) && self.activate_self() {
@@ -92,7 +95,7 @@ impl Tracker {
         });
         match id {
             Some(id) => self.touch(id),
-            None => self.focused = None,
+            None => self.focus_app_without_windows(pid),
         }
     }
 

@@ -2,7 +2,11 @@
 
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, MainThreadOnly};
-use objc2_app_kit::{NSImage, NSImageScaling, NSImageView, NSLineBreakMode, NSTextAlignment, NSTextField, NSView};
+use std::borrow::Cow;
+
+use objc2_app_kit::{
+    NSColor, NSImage, NSImageScaling, NSImageView, NSLineBreakMode, NSTextAlignment, NSTextField, NSView,
+};
 use objc2_foundation::{NSPoint, NSRect, NSSize, NSString};
 
 use super::metrics::ItemMetrics;
@@ -16,10 +20,14 @@ pub struct ItemView {
     look: Option<Look>,
 }
 
+/// Opacity of the images of an item that is not a window (an app without windows).
+const DIMMED_ALPHA: f64 = 0.5;
+
 pub struct ItemContent<'a> {
     pub icon: Option<&'a NSImage>,
     pub thumbnail: Option<&'a NSImage>,
-    pub title: &'a str,
+    pub title: Cow<'a, str>,
+    pub dimmed: bool,
 }
 
 impl ItemView {
@@ -46,8 +54,17 @@ impl ItemView {
     pub fn set_content(&self, content: &ItemContent) {
         self.icon.setImage(content.icon);
         self.thumbnail.setImage(content.thumbnail.or(content.icon));
-        self.label.setStringValue(&NSString::from_str(content.title));
+        self.label.setStringValue(&NSString::from_str(&content.title));
+        self.set_dimmed(content.dimmed);
         self.center_label_vertically();
+    }
+
+    fn set_dimmed(&self, dimmed: bool) {
+        let alpha = if dimmed { DIMMED_ALPHA } else { 1.0 };
+        self.icon.setAlphaValue(alpha);
+        self.thumbnail.setAlphaValue(alpha);
+        let color = if dimmed { NSColor::secondaryLabelColor() } else { NSColor::labelColor() };
+        self.label.setTextColor(Some(&color));
     }
 
     /// In row layout a short title should not stick to the top of its box: shrinks the label to the text's real height

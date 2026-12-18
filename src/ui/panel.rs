@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use std::borrow::Cow;
+
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSImage, NSPanel, NSView, NSVisualEffectView, NSWindowOrderingMode};
@@ -17,6 +19,7 @@ use crate::core::appearance::Theme;
 use crate::core::geometry::{Point, Rect};
 use crate::core::model::WindowInfo;
 use crate::core::style::Style;
+use crate::i18n::{Key, t};
 use crate::macos::screens;
 
 pub struct Images<'a> {
@@ -145,12 +148,19 @@ impl SwitcherPanel {
 
 fn content_for<'a>(w: &'a WindowInfo, images: &'a Images, style: Style) -> ItemContent<'a> {
     let thumbnail = if style.uses_previews() { images.thumbnails.get(w.id) } else { None };
-    ItemContent { icon: images.icons.get(w.pid), thumbnail, title: display_title(w) }
+    let dimmed = w.is_app_without_windows();
+    ItemContent { icon: images.icons.get(w.pid), thumbnail, title: display_title(w), dimmed }
 }
 
-/// Windows without a title show the app name.
-fn display_title(w: &WindowInfo) -> &str {
-    if w.title.is_empty() { &w.app_name } else { &w.title }
+/// Windows without a title show the app name; apps without windows say so after their name.
+fn display_title(w: &WindowInfo) -> Cow<'_, str> {
+    if w.is_app_without_windows() {
+        Cow::Owned(format!("{} — {}", w.app_name, t(Key::NoOpenWindows)))
+    } else if w.title.is_empty() {
+        Cow::Borrowed(&w.app_name)
+    } else {
+        Cow::Borrowed(&w.title)
+    }
 }
 
 /// Converts a top-left-origin layout frame to AppKit's bottom-left origin.

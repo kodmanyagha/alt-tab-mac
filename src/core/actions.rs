@@ -46,4 +46,9 @@ impl WindowAction {
     pub fn removes_window(self) -> bool {
         matches!(self, Self::Close | Self::QuitApp)
     }
+
+    /// Whether the action means anything for an app without windows.
+    pub fn applies_to_app_without_windows(self) -> bool {
+        matches!(self, Self::QuitApp | Self::HideApp)
+    }
 }

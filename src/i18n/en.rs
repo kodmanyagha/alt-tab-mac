@@ -106,6 +106,7 @@ pub fn text(key: Key) -> &'static str {
         WindowKinds => "Window types to show",
         FloatingPanels => "Floating panels",
         FloatingPanelsNote => "Fonts, Colors, tool palettes.",
+        FinderWithoutWindows => "List Finder when it has no windows",
         AlwaysListedNote => {
             "Standard windows, always-on-top windows and dialogs (including the ones that block their main window) are always listed."
         }
@@ -135,6 +136,8 @@ pub fn text(key: Key) -> &'static str {
         CurrentScreen => "Current screen",
         MinimizedWindows => "Minimized windows",
         HiddenApps => "Hidden apps",
+        AppsWithoutWindows => "Apps without windows",
+        NoOpenWindows => "no open windows",
         Show => "Show",
         ShowAtEnd => "Show at end",
         Hide => "Hide",

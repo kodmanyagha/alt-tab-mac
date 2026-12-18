@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+mod app_items;
 mod apps;
 mod callbacks;
 mod handler;

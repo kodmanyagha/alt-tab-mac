@@ -106,6 +106,7 @@ pub fn text(key: Key) -> &'static str {
         WindowKinds => "Listede gösterilecek pencere türleri",
         FloatingPanels => "Yüzen paneller",
         FloatingPanelsNote => "Yazı Tipleri, Renkler, araç paletleri.",
+        FinderWithoutWindows => "Penceresi olmayan Finder'ı da listele",
         AlwaysListedNote => {
             "Standart pencereler, her zaman üstte duran pencereler ve diyaloglar (ana pencereyi kilitleyenler dahil) her zaman listelenir."
         }
@@ -135,6 +136,8 @@ pub fn text(key: Key) -> &'static str {
         CurrentScreen => "Mevcut ekran",
         MinimizedWindows => "Küçültülmüş pencereler",
         HiddenApps => "Gizlenmiş uygulamalar",
+        AppsWithoutWindows => "Penceresi olmayan uygulamalar",
+        NoOpenWindows => "açık pencere yok",
         Show => "Göster",
         ShowAtEnd => "Sona koy",
         Hide => "Gizle",

@@ -14,6 +14,7 @@ pub struct TrackedApp {
     pub name: String,
     pub bundle_id: String,
     pub is_hidden: bool,
+    pub is_dock_app: bool,
     pub element: AxElement,
     pub observer: Option<AxObserver>,
     pub observe_attempts: u8,

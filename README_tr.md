@@ -46,6 +46,10 @@ macOS için hızlı, **pencere tabanlı** geçiş uygulaması. Rust ile sıfırd
 - **Kısayol başına kapsam:** tüm uygulamalar ya da mevcut uygulama, tüm ya da mevcut
   masaüstü, tüm ya da mevcut ekran; küçültülmüş pencereler ve gizli uygulamalar
   gösterilebilir, gizlenebilir ya da sona konabilir.
+- **Penceresi olmayan uygulamalar** (son penceresi kapatılmış Mail, Safari…) da sistemin
+  `⌘ Tab`'ındaki gibi listelenir, varsayılan olarak sonda. Seçilince Dock ikonuna tıklanmış
+  gibi açılır. "Mevcut masaüstü" ya da "mevcut ekran" kapsamlarında gösterilmez; Finder,
+  Pencereler sekmesinden açılmadıkça listelenmez.
 - **Panel:** yatay ya da dikey yerleşim, tema (sistem / açık / koyu), öğe ve ikon boyutu,
   iç boşluk ve aralık, yazı tipi ve boyutu, 1–3 satır başlık, sıralama (son kullanılan,
   uygulama adı, uygulamalara göre gruplu); aktif pencerenin ekranında, farenin olduğu
