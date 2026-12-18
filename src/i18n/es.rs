@@ -79,6 +79,11 @@ pub fn text(key: Key) -> &'static str {
             "Para informar de un problema, pon el nivel en «Detallado», reproduce el problema y envía el archivo de registro. El archivo guarda las 2000 líneas más recientes."
         }
         ShowLogFile => "Mostrar el registro en el Finder",
+        ReportProblemNote => {
+            "Para informar de un problema, copia la información de diagnóstico y pégala en el informe. No contiene títulos de ventanas ni otros datos personales."
+        }
+        CopyDiagnostics => "Copiar información de diagnóstico",
+        ReportProblem => "Informar de un problema en GitHub…",
         Updates => "Actualizaciones",
         CheckForUpdates => "Buscar actualizaciones una vez al día",
         UpdatesNote => "Solo pide a GitHub el número de la última versión; no se envía nada sobre ti.",
@@ -172,6 +177,7 @@ pub fn text(key: Key) -> &'static str {
         Copied => "Copiado ✓",
 
         AppDescription => "Un selector de ventanas rápido para macOS.",
+        PanelLatencyUnknown => "Pulsa el atajo unas cuantas veces para ver lo rápido que se abre el panel.",
         License => "Licencia",
         LicenseText => {
             "Software libre distribuido bajo la GNU General Public License 3.0 (o posterior). El uso en software de código cerrado requiere una licencia comercial aparte."
@@ -187,5 +193,8 @@ pub fn template(template: Template, value: &str) -> String {
         Template::ConfigFile => format!("Archivo de configuración: {value}"),
         Template::UpdateAvailable => format!("La versión {value} está disponible."),
         Template::UpdateAvailableMenu => format!("Actualización disponible: {value}…"),
+        Template::PanelLatency => {
+            format!("El panel se abre {value} después de recibir el atajo (mediana de las últimas pulsaciones).")
+        }
     }
 }

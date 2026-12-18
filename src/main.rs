@@ -10,6 +10,7 @@ mod diagnose;
 mod i18n;
 mod logging;
 mod macos;
+mod support;
 mod thumbnails;
 mod tracker;
 mod ui;

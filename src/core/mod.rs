@@ -10,6 +10,7 @@ pub mod hotkey;
 pub mod input;
 pub mod key_names;
 pub mod keys;
+pub mod latency;
 pub mod model;
 pub mod mru;
 pub mod panel_screen;

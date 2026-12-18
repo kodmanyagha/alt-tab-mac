@@ -81,6 +81,11 @@ pub fn text(key: Key) -> &'static str {
             "Wenn du ein Problem meldest, stelle die Stufe auf „Ausführlich“, reproduziere das Problem und sende die Protokolldatei. Die Datei behält die neuesten 2000 Zeilen."
         }
         ShowLogFile => "Protokolldatei im Finder zeigen",
+        ReportProblemNote => {
+            "Um ein Problem zu melden, kopiere die Diagnoseinformationen und füge sie in die Meldung ein. Sie enthalten keine Fenstertitel oder anderen persönlichen Daten."
+        }
+        CopyDiagnostics => "Diagnoseinformationen kopieren",
+        ReportProblem => "Problem auf GitHub melden…",
         Updates => "Updates",
         CheckForUpdates => "Einmal am Tag nach Updates suchen",
         UpdatesNote => "Fragt GitHub nur nach der Nummer der neuesten Version; über dich wird nichts gesendet.",
@@ -176,6 +181,7 @@ pub fn text(key: Key) -> &'static str {
         Copied => "Kopiert ✓",
 
         AppDescription => "Ein schneller, fensterbasierter Umschalter für macOS.",
+        PanelLatencyUnknown => "Drücke das Kürzel ein paar Mal, um zu sehen, wie schnell sich das Panel öffnet.",
         License => "Lizenz",
         LicenseText => {
             "Freie Software unter der GNU General Public License 3.0 (oder später). Für die Nutzung in Closed-Source-Software ist eine separate kommerzielle Lizenz nötig."
@@ -191,5 +197,8 @@ pub fn template(template: Template, value: &str) -> String {
         Template::ConfigFile => format!("Konfigurationsdatei: {value}"),
         Template::UpdateAvailable => format!("Version {value} ist verfügbar."),
         Template::UpdateAvailableMenu => format!("Update verfügbar: {value}…"),
+        Template::PanelLatency => {
+            format!("Das Panel öffnet sich {value} nach Eingang des Kürzels (Median der letzten Aufrufe).")
+        }
     }
 }

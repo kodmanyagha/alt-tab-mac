@@ -11,7 +11,7 @@ mod mouse;
 mod session;
 mod thumbnails;
 
-pub use app_controller::{Services, install, previews_enabled};
+pub use app_controller::{Services, install, latency_summary, previews_enabled};
 pub use health::start_health_checks;
 pub use keys::on_key;
 pub use lifecycle::{

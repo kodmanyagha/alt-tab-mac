@@ -2,6 +2,7 @@
 
 use std::cell::RefCell;
 
+use dispatch2::DispatchQueue;
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSApplication, NSStatusBar, NSStatusItem};
@@ -38,6 +39,15 @@ pub fn rebuild_menu(mtm: MainThreadMarker) {
         if let Some(s) = s {
             s.item.setMenu(Some(&build_menu(mtm, &s.target)));
             install_main_menu(mtm, &s.target);
+        }
+    });
+}
+
+/// Rebuilds the menu once the current main-thread work is done, so it reads the settings after they are applied.
+pub fn rebuild_menu_later() {
+    DispatchQueue::main().exec_async(|| {
+        if let Some(mtm) = MainThreadMarker::new() {
+            rebuild_menu(mtm);
         }
     });
 }

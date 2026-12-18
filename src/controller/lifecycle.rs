@@ -89,11 +89,8 @@ pub fn on_snapshot_published() {
 impl AppController {
     /// Applies every setting to the running system.
     pub(super) fn apply_config(&mut self) {
-        if crate::i18n::apply(self.config.general.language)
-            && let Some(mtm) = MainThreadMarker::new()
-        {
-            status_item::rebuild_menu(mtm);
-        }
+        crate::i18n::apply(self.config.general.language);
+        status_item::rebuild_menu_later();
         crate::logging::set_level(self.config.general.log_level);
         self.bindings = bindings::build(&self.config.shortcuts);
         self.router.set_panel_keys(self.config.panel_keys);

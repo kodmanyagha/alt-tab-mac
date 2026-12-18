@@ -348,7 +348,7 @@ docs/images/           README GIFs and screenshots
 - [x] Orientation (horizontal / vertical), icon size, item padding, item spacing, font family and size
 - [ ] ~~Badge on the main window while its blocking dialog is hidden~~: not needed any more,
       blocking dialogs are always listed
-- [ ] Quick settings in the menu bar menu (only "Settings…" for now)
+- [x] Quick settings in the menu bar menu: theme, style per shortcut, mouse selection
 - [x] Panel not fitting on screen with many windows: the items shrink step by step (Phase 4)
 
 #### 3.A Window kinds
@@ -440,7 +440,12 @@ floating_panels = true    # Fonts, Colors, tool palettes
 - [ ] **Developer ID + notarization:** an ad-hoc signed update is a different app for macOS, so
       users have to grant Accessibility again after every update; also removes the
       "unidentified developer" warning
-- [ ] Quick settings in the menu bar menu (style, theme, mouse selection)
+- [x] Quick settings in the menu bar menu (style per shortcut, theme, mouse selection)
+- [x] Panel latency measured on every immediate open; the median of the latest 100 is on the About tab
+      and in the diagnostic report
+- [x] Problem reports: "Copy diagnostic info" and "Report a problem on GitHub…" (General → Logs),
+      `--diagnose` prints the same report; issue forms in `.github/ISSUE_TEMPLATE/`, `CONTRIBUTING.md`
+- [x] Website in `site/`, deployed to GitHub Pages by `.github/workflows/pages.yml`
 - [ ] Close/minimize buttons on hover in the panel
 - [x] Homebrew tap repository [`kodmanyagha/homebrew-tap`](https://github.com/kodmanyagha/homebrew-tap)
       with the 0.2.2 cask; `brew style` clean. Recent Homebrew needs `brew trust kodmanyagha/tap`

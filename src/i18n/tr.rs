@@ -77,6 +77,11 @@ pub fn text(key: Key) -> &'static str {
             "Bir sorunu bildirirken seviyeyi \"Ayrıntılı\" yapın, sorunu tekrarlayın ve log dosyasını gönderin. Dosyada en son 2000 satır tutulur."
         }
         ShowLogFile => "Log dosyasını Finder'da göster",
+        ReportProblemNote => {
+            "Sorun bildirmek için tanılama bilgisini kopyalayıp bildirime yapıştırın. İçinde pencere başlıkları ya da başka kişisel bilgi yoktur."
+        }
+        CopyDiagnostics => "Tanılama bilgisini kopyala",
+        ReportProblem => "GitHub’da sorun bildir…",
         Updates => "Güncellemeler",
         CheckForUpdates => "Günde bir kez güncelleme kontrol et",
         UpdatesNote => "Yalnızca GitHub’dan son sürümün numarası istenir; sizinle ilgili hiçbir şey gönderilmez.",
@@ -175,6 +180,7 @@ pub fn text(key: Key) -> &'static str {
         Copied => "Kopyalandı ✓",
 
         AppDescription => "macOS için hızlı, pencere tabanlı geçiş uygulaması.",
+        PanelLatencyUnknown => "Panelin ne kadar hızlı açıldığını görmek için kısayola birkaç kez basın.",
         License => "Lisans",
         LicenseText => {
             "GNU Genel Kamu Lisansı 3.0 (veya sonrası) ile dağıtılan özgür yazılımdır. \
@@ -191,5 +197,8 @@ pub fn template(template: Template, value: &str) -> String {
         Template::ConfigFile => format!("Ayar dosyası: {value}"),
         Template::UpdateAvailable => format!("{value} sürümü çıktı."),
         Template::UpdateAvailableMenu => format!("Güncelleme var: {value}…"),
+        Template::PanelLatency => {
+            format!("Kısayol geldikten sonra panel {value} içinde açılıyor (son basışların ortancası).")
+        }
     }
 }

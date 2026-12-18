@@ -8,6 +8,7 @@ use objc2_foundation::{NSObject, NSString, NSURL};
 
 use crate::config;
 use crate::i18n::{Key, Template, t, tf};
+use crate::ui::quick_settings;
 use crate::updates;
 
 define_class!(
@@ -39,6 +40,25 @@ define_class!(
             updates::open_download_page();
         }
 
+        #[unsafe(method(chooseTheme:))]
+        fn choose_theme(&self, sender: Option<&NSMenuItem>) {
+            if let Some(item) = sender {
+                quick_settings::choose_theme(item.tag());
+            }
+        }
+
+        #[unsafe(method(chooseStyle:))]
+        fn choose_style(&self, sender: Option<&NSMenuItem>) {
+            if let Some(item) = sender {
+                quick_settings::choose_style(item.tag());
+            }
+        }
+
+        #[unsafe(method(toggleMouseSelection:))]
+        fn toggle_mouse_selection(&self, _sender: Option<&AnyObject>) {
+            quick_settings::toggle_mouse_selection();
+        }
+
         #[unsafe(method(reloadConfig:))]
         fn reload_config(&self, _sender: Option<&AnyObject>) {
             crate::controller::reload_config();
@@ -61,6 +81,8 @@ pub fn build_menu(mtm: MainThreadMarker, target: &MenuTarget) -> Retained<NSMenu
         menu.addItem(&menu_item(mtm, &title, "", Some(sel!(openDownloadPage:)), Some(target)));
         menu.addItem(&NSMenuItem::separatorItem(mtm));
     }
+    quick_settings::add_quick_settings(mtm, &menu, target, &crate::controller::current_config());
+    menu.addItem(&NSMenuItem::separatorItem(mtm));
     menu.addItem(&menu_item(mtm, t(Key::MenuSettings), ",", Some(sel!(openSettings:)), Some(target)));
     menu.addItem(&menu_item(mtm, t(Key::MenuPermissions), "", Some(sel!(openPermissions:)), Some(target)));
     menu.addItem(&NSMenuItem::separatorItem(mtm));

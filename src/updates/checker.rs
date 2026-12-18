@@ -9,11 +9,10 @@ use std::time::Duration;
 
 use dispatch2::{DispatchQueue, DispatchTime};
 use objc2::MainThreadMarker;
-use objc2_app_kit::NSWorkspace;
-use objc2_foundation::{NSString, NSURL};
 
 use super::latest_release::{RELEASES_URL, fetch_latest_version};
 use crate::core::version::Version;
+use crate::macos::links;
 
 const FIRST_CHECK_DELAY: Duration = Duration::from_secs(30);
 const CHECK_INTERVAL: Duration = Duration::from_secs(24 * 60 * 60);
@@ -98,7 +97,5 @@ fn finish(status: UpdateStatus) {
 }
 
 pub fn open_download_page() {
-    if let Some(url) = NSURL::URLWithString(&NSString::from_str(RELEASES_URL)) {
-        NSWorkspace::sharedWorkspace().openURL(&url);
-    }
+    links::open(RELEASES_URL);
 }

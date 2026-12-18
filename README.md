@@ -5,7 +5,7 @@
 **English** | [Türkçe](README_tr.md)
 
 A fast, **window-based** switcher for macOS, written from scratch in Rust. Free and
-open source, now and forever.
+open source, now and forever. Website: https://kodmanyagha.github.io/alt-tab-mac/
 
 - Switches between **windows**, not apps, like Alt-Tab on Windows. Three windows of the
   same app are three items.
@@ -132,8 +132,13 @@ logs; Console.app lists it as well.
   the change takes effect immediately, without a restart.
 - Only the newest **2000 lines** are kept; older lines are deleted automatically.
 - Lines are written by a background thread, so logging never slows down the switcher.
-- **Reporting a problem:** set the level to *Detailed*, reproduce the problem, then click
-  **Show log file in Finder** and attach the file to your report.
+- **Reporting a problem:** click **Copy diagnostic info**, then **Report a problem on
+  GitHub…** and paste the info into the bug report (versions, permissions, panel speed and
+  the settings file; no window titles). For hard-to-catch problems also set the level to
+  *Detailed*, reproduce the problem, click **Show log file in Finder** and attach the file.
+  See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Panel speed:** the About tab shows how fast the panel opens after the shortcut (the
+  median of the latest presses); `alt-tab-mac --diagnose` prints the same report.
 
 ## Building
 
@@ -179,7 +184,7 @@ contact the author.
 
 ## Donations
 
-Alt-Tab Mac is free and will always stay free. As a software developer who is deeply
+Alt Tab Mac is free and will always stay free. As a software developer who is deeply
 bothered by projects that start as open source and later turn paid, and by charging money
 for simple things, I built this project for all of you. That said, if you would like to
 donate and support me, you can send any amount you like to my crypto addresses below. It

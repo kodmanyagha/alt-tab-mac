@@ -77,6 +77,11 @@ pub fn text(key: Key) -> &'static str {
             "When reporting a problem, set the level to \"Detailed\", reproduce the problem and send the log file. The file keeps the newest 2000 lines."
         }
         ShowLogFile => "Show log file in Finder",
+        ReportProblemNote => {
+            "To report a problem, copy the diagnostic info and paste it into the issue. It holds no window titles or other personal data."
+        }
+        CopyDiagnostics => "Copy diagnostic info",
+        ReportProblem => "Report a problem on GitHub…",
         Updates => "Updates",
         CheckForUpdates => "Check for updates once a day",
         UpdatesNote => "Only asks GitHub for the number of the latest version; nothing is sent about you.",
@@ -174,6 +179,7 @@ pub fn text(key: Key) -> &'static str {
         Copied => "Copied ✓",
 
         AppDescription => "A fast, window-based switcher for macOS.",
+        PanelLatencyUnknown => "Press the shortcut a few times to see how fast the panel opens.",
         License => "License",
         LicenseText => {
             "Free software distributed under the GNU General Public License 3.0 (or later). \
@@ -190,5 +196,8 @@ pub fn template(template: Template, value: &str) -> String {
         Template::ConfigFile => format!("Config file: {value}"),
         Template::UpdateAvailable => format!("Version {value} is available."),
         Template::UpdateAvailableMenu => format!("Update Available: {value}…"),
+        Template::PanelLatency => {
+            format!("The panel opens {value} after the shortcut arrives (median of the latest presses).")
+        }
     }
 }

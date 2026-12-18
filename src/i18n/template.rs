@@ -8,4 +8,5 @@ pub enum Template {
     ConfigFile,
     UpdateAvailable,
     UpdateAvailableMenu,
+    PanelLatency,
 }

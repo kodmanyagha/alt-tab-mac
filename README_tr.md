@@ -5,7 +5,7 @@
 [English](README.md) | **Türkçe**
 
 macOS için hızlı, **pencere tabanlı** geçiş uygulaması. Rust ile sıfırdan yazıldı.
-Ücretsiz ve açık kaynak; her zaman öyle kalacak.
+Ücretsiz ve açık kaynak; her zaman öyle kalacak. Web sitesi: https://kodmanyagha.github.io/alt-tab-mac/
 
 - Uygulamalar arasında değil, **pencereler** arasında geçiş yapar (Windows'taki Alt-Tab
   gibi). Aynı uygulamanın üç penceresi üç ayrı öğedir.
@@ -133,8 +133,13 @@ logları için kullandığı klasördür; Konsol (Console.app) uygulaması da bu
   bilgi, ayrıntılı, çok ayrıntılı); değişiklik yeniden başlatmadan hemen etkili olur.
 - Dosyada yalnızca en son **2000 satır** tutulur; eski satırlar kendiliğinden silinir.
 - Satırları arka plandaki bir thread yazar, böylece loglama geçiş panelini hiç yavaşlatmaz.
-- **Sorun bildirirken:** seviyeyi *Ayrıntılı* yapın, sorunu tekrarlayın, sonra
-  **Log dosyasını Finder'da göster** butonuna tıklayıp dosyayı bildiriminize ekleyin.
+- **Sorun bildirirken:** **Tanılama bilgisini kopyala**'ya, ardından **GitHub’da sorun
+  bildir…**'e tıklayıp bilgiyi hata bildirimine yapıştırın (sürümler, izinler, panel hızı ve
+  ayar dosyası; pencere başlıkları yoktur). Zor yakalanan sorunlarda ayrıca seviyeyi
+  *Ayrıntılı* yapın, sorunu tekrarlayın, **Log dosyasını Finder'da göster**'e tıklayıp
+  dosyayı ekleyin. Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.
+- **Panel hızı:** Hakkında sekmesi panelin kısayoldan sonra ne kadar hızlı açıldığını
+  gösterir (son basışların ortancası); `alt-tab-mac --diagnose` aynı raporu yazdırır.
 
 ## Derleme
 
@@ -180,7 +185,7 @@ proje sahibiyle iletişime geçin.
 
 ## Bağış
 
-Alt-Tab Mac ücretsizdir ve her zaman ücretsiz kalacaktır. Ben açık kaynak ile başlayıp
+Alt Tab Mac ücretsizdir ve her zaman ücretsiz kalacaktır. Ben açık kaynak ile başlayıp
 sonradan ücretliye dönüştürülmesinden ve basit işler için ücret talep edilmesinden çok
 rahatsız olan bir yazılım geliştirici olarak bu projeyi sizler için geliştirdim. Bununla
 birlikte eğer bağış yapmak ve beni desteklemek isterseniz aşağıdaki kripto adreslerime

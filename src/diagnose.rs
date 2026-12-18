@@ -7,13 +7,12 @@ use crate::core::window_kind::{WindowKinds, WindowShape, classify};
 use crate::macos::ax::AxElement;
 use crate::macos::capture::{self, CaptureTarget};
 use crate::macos::window_list::{CgWindow, list_windows};
-use crate::macos::{os_version, permissions, spaces, workspace};
+use crate::macos::{spaces, workspace};
+use crate::support;
 
 pub fn run() {
-    println!("macOS major version     : {}", os_version::major());
-    println!("Accessibility permission: {}", permissions::is_trusted());
-    println!("Screen Recording        : {}", capture::has_permission());
-    println!("Active desktops         : {:?}", spaces::active_spaces());
+    print!("{}", support::report());
+    println!("Active desktops: {:?}", spaces::active_spaces());
     let windows = list_windows();
     print_windows(&windows);
     print_ax_windows(&windows);

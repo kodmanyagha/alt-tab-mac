@@ -3,12 +3,12 @@
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{
-    NSButton, NSFont, NSFontWeightRegular, NSLayoutConstraintOrientation, NSLineBreakMode, NSPasteboard,
-    NSPasteboardTypeString, NSTextField, NSView,
+    NSButton, NSFont, NSFontWeightRegular, NSLayoutConstraintOrientation, NSLineBreakMode, NSTextField, NSView,
 };
 use objc2_foundation::NSString;
 
 use crate::i18n::{Key, t};
+use crate::macos::pasteboard;
 use crate::ui::settings::widgets::{button_with_sender, field, fieldset, hstack, note, two_columns};
 
 struct Donation {
@@ -55,9 +55,6 @@ fn address_label(mtm: MainThreadMarker, value: &str) -> Retained<NSTextField> {
 }
 
 fn copy_to_clipboard(value: &str, button: &NSButton) {
-    let pasteboard = NSPasteboard::generalPasteboard();
-    pasteboard.clearContents();
-    // SAFETY: Pasteboard type constants are immutable statics exported by AppKit.
-    pasteboard.setString_forType(&NSString::from_str(value), unsafe { NSPasteboardTypeString });
+    pasteboard::copy_text(value);
     button.setTitle(&NSString::from_str(t(Key::Copied)));
 }

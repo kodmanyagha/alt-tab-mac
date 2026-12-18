@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alt Tab Mac — a fast, window-based switcher for macOS</title>
+  <meta name="description" content="Switch between windows, not apps. Free and open source forever, written from scratch in Rust, with zero-latency switching.">
+  <meta property="og:title" content="Alt Tab Mac">
+  <meta property="og:description" content="A fast, window-based switcher for macOS. Free and open source forever.">
+  <meta property="og:image" content="images/icons.gif">
+  <link rel="icon" href="images/AppIcon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <img class="app-icon" src="images/AppIcon.png" width="112" height="112" alt="">
+    <h1>Alt Tab Mac</h1>
+    <p class="tagline">Switch between <strong>windows</strong>, not apps. Fast, light, and free forever.</p>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/kodmanyagha/alt-tab-mac/releases/latest">Download</a>
+      <a class="button" href="https://github.com/kodmanyagha/alt-tab-mac">Source on GitHub</a>
+    </div>
+    <p class="fine">macOS 11 Big Sur and later · Intel and Apple Silicon · GPL-3.0</p>
+    <img class="demo" src="images/icons.gif" alt="The switcher panel in the icons style, with the selection moving from window to window">
+  </header>
+
+  <main>
+    <section class="features">
+      <article>
+        <h2>Windows, not apps</h2>
+        <p>Like Alt-Tab on Windows: three windows of the same app are three items. Apps without open windows are
+          listed at the end, as in the system ⌘Tab.</p>
+      </article>
+      <article>
+        <h2>Zero latency</h2>
+        <p>The window list is kept up to date in the background, so pressing the shortcut never waits for the
+          system. Even a quick tap works, and slow apps never delay the panel.</p>
+      </article>
+      <article>
+        <h2>Light</h2>
+        <p>Written from scratch in Rust. About 0% CPU when idle and around 15 MB of memory.</p>
+      </article>
+      <article>
+        <h2>Your shortcuts, your way</h2>
+        <p>Several shortcuts, each with its own scope (app, desktop, screen) and style. Keys match by physical
+          position, so any keyboard layout works.</p>
+      </article>
+      <article>
+        <h2>Four styles</h2>
+        <p>Icons, previews, previews with the app icon, or a compact list, horizontal or vertical, in light or dark.</p>
+      </article>
+      <article>
+        <h2>Free, forever</h2>
+        <p>No trial, no subscription, no telemetry. The source is open under the GPL, so it stays free.</p>
+      </article>
+    </section>
+
+    <section class="gallery">
+      <figure class="wide">
+        <img src="images/previews.gif" alt="Previews style" loading="lazy">
+        <figcaption>Previews with the app icon</figcaption>
+      </figure>
+      <figure>
+        <img src="images/list.gif" alt="List style" loading="lazy">
+        <figcaption>List</figcaption>
+      </figure>
+      <figure>
+        <img src="images/vertical.gif" alt="Vertical layout" loading="lazy">
+        <figcaption>Vertical layout</figcaption>
+      </figure>
+    </section>
+
+    <section class="install">
+      <h2>Install</h2>
+      <p>With <a href="https://brew.sh">Homebrew</a>:</p>
+      <pre><code>brew tap kodmanyagha/tap
+brew trust kodmanyagha/tap
+brew install --cask alt-tab-mac</code></pre>
+      <p>Or download the <code>.dmg</code> from the
+        <a href="https://github.com/kodmanyagha/alt-tab-mac/releases/latest">latest release</a>. On first launch the
+        app asks for the Accessibility permission it needs to catch the shortcut; the
+        <a href="https://github.com/kodmanyagha/alt-tab-mac#installation">README</a> walks through it.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by <a href="https://github.com/kodmanyagha">Emir Buğra Köksalan</a> ·
+      <a href="https://github.com/kodmanyagha/alt-tab-mac/blob/main/README_tr.md">Türkçe</a> ·
+      <a href="https://github.com/kodmanyagha/alt-tab-mac/issues/new/choose">Report a problem</a> ·
+      <a href="https://github.com/kodmanyagha/alt-tab-mac#donations">Donate</a></p>
+  </footer>
+</body>
+</html>

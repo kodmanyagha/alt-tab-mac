@@ -3,6 +3,7 @@
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{NSScreen, NSView};
+use objc2_foundation::NSString;
 
 use crate::config::Config;
 use crate::controller::update_config;
@@ -11,8 +12,10 @@ use crate::core::scope::ScreenReference;
 use crate::i18n::{Key, LanguageSetting, Template, t, tf};
 use crate::logging::{self, LogLevel};
 use crate::macos::{finder, login_item};
+use crate::support;
 use crate::ui::settings::widgets::{
-    button, checkbox, choice_field, choice_field_raw, fieldset, hstack, note, popup, popup_field, spinner, two_columns,
+    button, button_with_sender, checkbox, choice_field, choice_field_raw, fieldset, hstack, note, popup, popup_field,
+    spinner, two_columns,
 };
 use crate::updates::{self, UpdateStatus};
 
@@ -100,7 +103,13 @@ fn logs_fieldset(mtm: MainThreadMarker, config: &Config) -> Retained<NSView> {
     });
     let logs_note = note(mtm, t(Key::LogsNote));
     let show = button(mtm, t(Key::ShowLogFile), || finder::reveal(&logging::log_path()));
-    fieldset(mtm, t(Key::Logs), &[&level, &logs_note, &show])
+    let report_note = note(mtm, t(Key::ReportProblemNote));
+    let copy = button_with_sender(mtm, t(Key::CopyDiagnostics), |b| {
+        support::copy_report();
+        b.setTitle(&NSString::from_str(t(Key::Copied)));
+    });
+    let report = button(mtm, t(Key::ReportProblem), support::open_issues);
+    fieldset(mtm, t(Key::Logs), &[&level, &logs_note, &show, &report_note, &copy, &report])
 }
 
 fn updates_fieldset(mtm: MainThreadMarker, config: &Config) -> Retained<NSView> {

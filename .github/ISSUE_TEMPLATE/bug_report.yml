@@ -1,0 +1,36 @@
+name: Bug report
+description: Something does not work as it should.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Press ⌘Tab …
+        3. …
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic info
+      description: >
+        Settings → General → Logs → "Copy diagnostic info", then paste it here. It holds versions, permissions
+        and your settings file, no window titles.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: >
+        For hard-to-catch problems: set the log level to "Detailed", reproduce the problem, then attach the log file
+        (Settings → General → Logs → "Show log file in Finder"). Check it for anything you do not want to share first.

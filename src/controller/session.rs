@@ -28,9 +28,17 @@ impl AppController {
         self.session_screens = panel_screens(&snapshot, &self.config.general.panel_screen, cursor);
         self.session_look = Look::new(self.bindings.styles[hotkey], self.config.appearance.clone());
         self.show_now_or_later(selected);
-        tracing::debug!(latency = ?started.elapsed(), window_count = self.session_windows.len(), "shortcut to panel");
+        self.record_latency(started.elapsed());
         if self.session_look.style.uses_previews() {
             self.request_thumbnails(self.session_windows.iter());
+        }
+    }
+
+    /// Only an immediately shown panel says how fast the switcher is; a delayed one measures the delay.
+    fn record_latency(&mut self, latency: Duration) {
+        tracing::debug!(?latency, window_count = self.session_windows.len(), "shortcut to panel");
+        if self.config.general.show_delay_ms == 0 && !self.session_windows.is_empty() {
+            self.latency.record(latency);
         }
     }
 

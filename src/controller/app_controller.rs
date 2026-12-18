@@ -10,6 +10,7 @@ use crate::activator::Command;
 use crate::config::Config;
 use crate::core::geometry::Rect;
 use crate::core::input::KeyRouter;
+use crate::core::latency::{LatencyStats, LatencySummary};
 use crate::core::model::{WindowId, WindowInfo};
 use crate::core::style::Style;
 use crate::core::switcher::Switcher;
@@ -47,6 +48,7 @@ pub struct AppController {
     pub(super) thumbnailer: ThumbnailSender,
     pub(super) owns_system_shortcuts: bool,
     pub(super) takeover_blocked: bool,
+    pub(super) latency: LatencyStats,
 }
 
 thread_local! {
@@ -83,9 +85,15 @@ pub fn install(mtm: MainThreadMarker, config: Config, services: Services) {
         thumbnailer: services.thumbnailer,
         owns_system_shortcuts: false,
         takeover_blocked: false,
+        latency: LatencyStats::default(),
     };
     CONTROLLER.set(Some(controller));
     with_controller(|c| c.apply_config());
+}
+
+/// How fast the panel opened lately; `None` before the services start or the first press.
+pub fn latency_summary() -> Option<LatencySummary> {
+    with_controller(|c| c.latency.summary()).flatten()
 }
 
 /// Whether any shortcut uses previews (to ask for Screen Recording permission).

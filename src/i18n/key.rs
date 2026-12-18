@@ -64,6 +64,9 @@ pub enum Key {
     LogLevelTrace,
     LogsNote,
     ShowLogFile,
+    ReportProblemNote,
+    CopyDiagnostics,
+    ReportProblem,
     Updates,
     CheckForUpdates,
     UpdatesNote,
@@ -148,6 +151,7 @@ pub enum Key {
     PressKeys,
 
     AppDescription,
+    PanelLatencyUnknown,
     License,
     LicenseText,
     Donate,
