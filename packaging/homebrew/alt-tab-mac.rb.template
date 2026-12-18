@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Homebrew cask template. Fill it in with: scripts/update-cask.sh <github-user/repo>
-# Copy the output (dist/alt-tab-mac.rb) to kodmanyagha/homebrew-tap as
-# Casks/alt-tab-mac.rb. Install with:
+# The release workflow pushes the output (dist/alt-tab-mac.rb, without this
+# comment) to kodmanyagha/homebrew-tap as Casks/alt-tab-mac.rb
+# (scripts/push-tap-cask.sh). Install with:
 #   brew tap kodmanyagha/tap && brew trust kodmanyagha/tap
 #   brew install --cask alt-tab-mac
 

@@ -146,8 +146,11 @@ Debugging:
 3. GitHub Actions (`.github/workflows/release.yml`) runs the tests and attaches the
    universal zip, the dmg, `SHA256SUMS` and the filled-in Homebrew cask (`alt-tab-mac.rb`)
    to a new GitHub Release.
-4. Copy `alt-tab-mac.rb` to `Casks/` in [kodmanyagha/homebrew-tap](https://github.com/kodmanyagha/homebrew-tap)
-   (without the template comment at the top) and push.
+4. The same workflow pushes the cask to `Casks/` in
+   [kodmanyagha/homebrew-tap](https://github.com/kodmanyagha/homebrew-tap)
+   (`scripts/push-tap-cask.sh`). It signs in with a deploy key that can write to the tap
+   only, stored as the `HOMEBREW_TAP_DEPLOY_KEY` secret; without the secret the step is
+   skipped.
 
 Locally: `scripts/release.sh` and `scripts/update-cask.sh <user/repo>` → `dist/`.
 On every push, `.github/workflows/ci.yml` checks formatting, clippy, tests and the

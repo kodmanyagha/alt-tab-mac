@@ -147,8 +147,10 @@ Hata ayıklama:
 3. GitHub Actions (`.github/workflows/release.yml`) testleri çalıştırır; universal zip,
    dmg, `SHA256SUMS` ve doldurulmuş Homebrew cask dosyasını (`alt-tab-mac.rb`) yeni bir
    GitHub Release'e ekler.
-4. `alt-tab-mac.rb` dosyasını [kodmanyagha/homebrew-tap](https://github.com/kodmanyagha/homebrew-tap)
-   deposunun `Casks/` klasörüne kopyalayın (baştaki şablon yorumu olmadan) ve gönderin.
+4. Aynı workflow cask'ı [kodmanyagha/homebrew-tap](https://github.com/kodmanyagha/homebrew-tap)
+   deposunun `Casks/` klasörüne gönderir (`scripts/push-tap-cask.sh`). Yalnızca tap'e
+   yazabilen bir deploy key kullanır; anahtar `HOMEBREW_TAP_DEPLOY_KEY` secret'ında
+   durur. Secret yoksa bu adım atlanır.
 
 Yerelde: `scripts/release.sh` ve `scripts/update-cask.sh <kullanıcı/depo>` → `dist/`.
 Her push'ta `.github/workflows/ci.yml` biçim, clippy, test ve universal derleme kontrolü

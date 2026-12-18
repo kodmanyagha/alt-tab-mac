@@ -444,7 +444,8 @@ floating_panels = true    # Fonts, Colors, tool palettes
 - [ ] Close/minimize buttons on hover in the panel
 - [x] Homebrew tap repository [`kodmanyagha/homebrew-tap`](https://github.com/kodmanyagha/homebrew-tap)
       with the 0.2.2 cask; `brew style` clean. Recent Homebrew needs `brew trust kodmanyagha/tap`
-- [ ] Release workflow updates the tap's cask by itself (needs a token with write access to the tap)
+- [x] Release workflow updates the tap's cask by itself (`scripts/push-tap-cask.sh`, deploy key with
+      write access to the tap only, secret `HOMEBREW_TAP_DEPLOY_KEY`)
 - [ ] Full-screen games that put their window on the menu bar layer: list menu-bar-layer
       windows that cover a whole screen, after checking a real game with `--diagnose`
 - [ ] Update check (opt-in, no telemetry)

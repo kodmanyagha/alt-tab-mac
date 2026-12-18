@@ -55,3 +55,8 @@ jobs:
               --title "alt-tab-mac ${GITHUB_REF_NAME}" \
               --generate-notes
           fi
+
+      - name: Homebrew tap
+        env:
+          TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+        run: scripts/push-tap-cask.sh
