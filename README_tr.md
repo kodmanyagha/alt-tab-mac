@@ -71,9 +71,11 @@ macOS için hızlı, **pencere tabanlı** geçiş uygulaması. Rust ile sıfırd
 
 ## Kurulum
 
-**Homebrew** (kendi tap'inizden):
+**Homebrew:**
 ```sh
-brew install --cask <kullanıcı>/tap/alt-tab-mac
+brew tap kodmanyagha/tap
+brew trust kodmanyagha/tap   # yeni Homebrew sürümleri üçüncü taraf tap'ler için onay ister
+brew install --cask alt-tab-mac
 ```
 
 **Elle:** [Releases](../../releases) sayfasından `.dmg` ya da `.zip` indirin, uygulamayı
@@ -145,7 +147,8 @@ Hata ayıklama:
 3. GitHub Actions (`.github/workflows/release.yml`) testleri çalıştırır; universal zip,
    dmg, `SHA256SUMS` ve doldurulmuş Homebrew cask dosyasını (`alt-tab-mac.rb`) yeni bir
    GitHub Release'e ekler.
-4. `alt-tab-mac.rb` dosyasını tap deponuzun `Casks/` klasörüne kopyalayın.
+4. `alt-tab-mac.rb` dosyasını [kodmanyagha/homebrew-tap](https://github.com/kodmanyagha/homebrew-tap)
+   deposunun `Casks/` klasörüne kopyalayın (baştaki şablon yorumu olmadan) ve gönderin.
 
 Yerelde: `scripts/release.sh` ve `scripts/update-cask.sh <kullanıcı/depo>` → `dist/`.
 Her push'ta `.github/workflows/ci.yml` biçim, clippy, test ve universal derleme kontrolü

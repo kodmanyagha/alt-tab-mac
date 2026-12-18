@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Homebrew cask template. Fill it in with: scripts/update-cask.sh <github-user/repo>
-# Copy the output (dist/alt-tab-mac.rb) to your tap repo (e.g. <user>/homebrew-tap,
-# Casks/alt-tab-mac.rb). Install with:
-#   brew install --cask <user>/tap/alt-tab-mac
+# Copy the output (dist/alt-tab-mac.rb) to kodmanyagha/homebrew-tap as
+# Casks/alt-tab-mac.rb. Install with:
+#   brew tap kodmanyagha/tap && brew trust kodmanyagha/tap
+#   brew install --cask alt-tab-mac
 
 cask "alt-tab-mac" do
   version "__VERSION__"
@@ -11,7 +12,7 @@ cask "alt-tab-mac" do
 
   url "https://github.com/__REPO__/releases/download/v#{version}/alt-tab-mac-#{version}-universal.zip"
   name "alt-tab-mac"
-  desc "Fast, window-based app switcher (Alt-Tab for macOS)"
+  desc "Fast, window-based app switcher"
   homepage "https://github.com/__REPO__"
 
   livecheck do
@@ -19,7 +20,7 @@ cask "alt-tab-mac" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :big_sur"
+  depends_on :macos
 
   app "alt-tab-mac.app"
 

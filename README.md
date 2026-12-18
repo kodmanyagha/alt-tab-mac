@@ -71,9 +71,11 @@ open source, now and forever.
 
 ## Installation
 
-**Homebrew** (from your tap):
+**Homebrew:**
 ```sh
-brew install --cask <user>/tap/alt-tab-mac
+brew tap kodmanyagha/tap
+brew trust kodmanyagha/tap   # recent Homebrew versions ask to trust third-party taps
+brew install --cask alt-tab-mac
 ```
 
 **Manually:** download the `.dmg` or `.zip` from [Releases](../../releases) and move the
@@ -144,7 +146,8 @@ Debugging:
 3. GitHub Actions (`.github/workflows/release.yml`) runs the tests and attaches the
    universal zip, the dmg, `SHA256SUMS` and the filled-in Homebrew cask (`alt-tab-mac.rb`)
    to a new GitHub Release.
-4. Copy `alt-tab-mac.rb` to the `Casks/` folder of your tap repository.
+4. Copy `alt-tab-mac.rb` to `Casks/` in [kodmanyagha/homebrew-tap](https://github.com/kodmanyagha/homebrew-tap)
+   (without the template comment at the top) and push.
 
 Locally: `scripts/release.sh` and `scripts/update-cask.sh <user/repo>` → `dist/`.
 On every push, `.github/workflows/ci.yml` checks formatting, clippy, tests and the
