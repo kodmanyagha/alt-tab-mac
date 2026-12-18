@@ -83,6 +83,7 @@ pub fn on_snapshot_published() {
         c.icons.sync(snapshot.windows.iter().map(|w| w.pid));
         c.thumbnails.retain_only(snapshot.windows.iter().map(|w| w.id));
         c.capture_previous_focus(snapshot.focused_window);
+        c.warm_up_panel_once();
     });
 }
 

@@ -10,6 +10,7 @@ mod lifecycle;
 mod mouse;
 mod session;
 mod thumbnails;
+mod warm_up;
 
 pub use app_controller::{Services, install, latency_summary, previews_enabled};
 pub use health::start_health_checks;

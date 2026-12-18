@@ -93,6 +93,10 @@ impl SwitcherPanel {
         self.panel.setIgnoresMouseEvents(!enabled);
     }
 
+    pub fn set_alpha(&self, alpha: f64) {
+        self.panel.setAlphaValue(alpha);
+    }
+
     pub fn set_theme(&self, theme: Theme) {
         use objc2_app_kit::NSAppearanceCustomization;
 

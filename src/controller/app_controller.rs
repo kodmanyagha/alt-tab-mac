@@ -49,6 +49,7 @@ pub struct AppController {
     pub(super) owns_system_shortcuts: bool,
     pub(super) takeover_blocked: bool,
     pub(super) latency: LatencyStats,
+    pub(super) panel_warmed_up: bool,
 }
 
 thread_local! {
@@ -86,6 +87,7 @@ pub fn install(mtm: MainThreadMarker, config: Config, services: Services) {
         owns_system_shortcuts: false,
         takeover_blocked: false,
         latency: LatencyStats::default(),
+        panel_warmed_up: false,
     };
     CONTROLLER.set(Some(controller));
     with_controller(|c| c.apply_config());
