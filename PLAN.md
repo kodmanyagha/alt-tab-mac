@@ -405,8 +405,8 @@ floating_panels = true    # Fonts, Colors, tool palettes
       (tracing, no `unwrap`, `// SAFETY:` comments, tests inside the files, no globs, …)
 - [x] Logging: background writer, level in the settings (errors only by default), "Show log file
       in Finder", file trimmed to the newest 2000 lines; `parking_lot` locks; exact versions
-- [x] App icon (`packaging/icon/AppIcon.svg`, `scripts/make-icon.sh`) and a matching one-color
-      menu bar icon drawn in code
+- [x] App icon (`packaging/icon/AppIcon.svg`, `scripts/make-icon.sh`) and a one-color menu bar
+      icon drawn in code (three windows in a row, the middle one larger)
 - [x] Permissions tab (replaces a separate setup window), opened on first launch without
       Accessibility and from the menu → Permissions…
 - [x] The app shows in the Dock with a main menu while one of its windows is open; every own

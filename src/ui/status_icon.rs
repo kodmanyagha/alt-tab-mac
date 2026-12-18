@@ -8,11 +8,11 @@ use objc2_foundation::{NSPoint, NSRect, NSSize, NSString};
 
 const ICON_WIDTH: f64 = 22.0;
 const ICON_HEIGHT: f64 = 16.0;
-const PANEL_LINE_WIDTH: f64 = 1.4;
-const TILE_LINE_WIDTH: f64 = 1.1;
+const SIDE_TILE_RADIUS: f64 = 1.2;
+const SELECTED_TILE_RADIUS: f64 = 1.4;
 
-/// The app icon reduced to one color: the switcher panel with three windows, the middle one selected. As a template
-/// image macOS paints it black or white to match the menu bar.
+/// Three windows in a row with the middle one selected and drawn larger. As a template image macOS paints it black or
+/// white to match the menu bar.
 pub fn status_icon() -> Retained<NSImage> {
     let draw = RcBlock::new(|_bounds: NSRect| -> Bool {
         draw_icon();
@@ -26,16 +26,9 @@ pub fn status_icon() -> Retained<NSImage> {
 
 fn draw_icon() {
     NSColor::blackColor().set();
-    stroke(rect(1.0, 3.0, 20.0, 10.0), 2.6, PANEL_LINE_WIDTH);
-    stroke(rect(3.6, 5.6, 4.2, 4.8), 1.0, TILE_LINE_WIDTH);
-    fill(rect(8.9, 5.2, 4.2, 5.6), 1.0);
-    stroke(rect(14.2, 5.6, 4.2, 4.8), 1.0, TILE_LINE_WIDTH);
-}
-
-fn stroke(area: NSRect, radius: f64, line_width: f64) {
-    let path = NSBezierPath::bezierPathWithRoundedRect_xRadius_yRadius(area, radius, radius);
-    path.setLineWidth(line_width);
-    path.stroke();
+    fill(rect(1.0, 5.0, 5.0, 6.0), SIDE_TILE_RADIUS);
+    fill(rect(8.0, 3.0, 6.0, 10.0), SELECTED_TILE_RADIUS);
+    fill(rect(16.0, 5.0, 5.0, 6.0), SIDE_TILE_RADIUS);
 }
 
 fn fill(area: NSRect, radius: f64) {
