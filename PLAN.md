@@ -115,7 +115,8 @@ cache when publishing, so the hotkey path stays query-free.
 - **Style:** Preview / Icon only / List
 - **Theme:** System / Light / Dark, blurred background (NSVisualEffectView)
 - Item size, items per row, which screen the panel opens on
-- App icon badge, minimized/hidden window indicator
+- App icon badge, minimized/hidden window indicator (done: SF Symbol badge in the top-right corner
+  of the preview or icon; a hidden app wins over minimized)
 
 ### 3.5 Other
 - Menu bar icon: quick settings, Settings window, Quit
@@ -439,7 +440,6 @@ floating_panels = true    # Fonts, Colors, tool palettes
 - [ ] **Developer ID + notarization:** an ad-hoc signed update is a different app for macOS, so
       users have to grant Accessibility again after every update; also removes the
       "unidentified developer" warning
-- [ ] Type to search in the panel (filter by window title or app name)
 - [ ] Quick settings in the menu bar menu (style, theme, mouse selection)
 - [ ] Close/minimize buttons on hover in the panel
 - [x] Homebrew tap repository [`kodmanyagha/homebrew-tap`](https://github.com/kodmanyagha/homebrew-tap)
@@ -448,7 +448,16 @@ floating_panels = true    # Fonts, Colors, tool palettes
       write access to the tap only, secret `HOMEBREW_TAP_DEPLOY_KEY`)
 - [ ] Full-screen games that put their window on the menu bar layer: list menu-bar-layer
       windows that cover a whole screen, after checking a real game with `--diagnose`
-- [ ] Update check (opt-in, no telemetry)
+- [x] Update check (opt-in, off by default, no telemetry): `curl` reads where GitHub's
+      "latest release" page redirects (`src/updates/`); daily when on, "Check now" always;
+      menu bar item "Update Available: x.y.z…" and a status line on the General tab
+- [x] Minimized / hidden window badges in the panel (see 3.4)
+- [x] Accessibility lost after an update: the version that last ran with the permission is kept
+      in `accessibility-granted-version` next to the config; if a newer version is not trusted,
+      the Permissions tab says why and offers **Reset permission** (`tccutil reset Accessibility
+      <bundle id>`, no admin rights needed). Starts working from the first update after 0.2.2
+- [x] German, Spanish and Portuguese (Brazilian) interface; how to add a language is at the top of
+      `src/i18n/mod.rs` and in the README
 - [ ] Integration tests in `tests/`
 
 ---

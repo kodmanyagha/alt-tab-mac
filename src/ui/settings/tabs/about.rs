@@ -21,7 +21,7 @@ fn app_fieldset(mtm: MainThreadMarker) -> Retained<NSView> {
     let version = label(mtm, &tf(Template::Version, env!("CARGO_PKG_VERSION")));
     let description = note(mtm, t(Key::AppDescription));
     let config = note(mtm, &tf(Template::ConfigFile, crate::config::config_path().display()));
-    fieldset(mtm, "alt-tab-mac", &[&version, &description, &config])
+    fieldset(mtm, "Alt Tab Mac", &[&version, &description, &config])
 }
 
 fn license_fieldset(mtm: MainThreadMarker) -> Retained<NSView> {

@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>alt-tab-mac</string>
+    <string>Alt Tab Mac</string>
     <key>CFBundleDisplayName</key>
-    <string>alt-tab-mac</string>
+    <string>Alt Tab Mac</string>
     <key>CFBundleIdentifier</key>
     <string>emirbugra.alttabmac.app</string>
     <key>CFBundleExecutable</key>

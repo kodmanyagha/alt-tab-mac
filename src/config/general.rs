@@ -18,6 +18,7 @@ pub struct General {
     pub language: LanguageSetting,
     pub refresh_interval_ms: u64,
     pub log_level: LogLevel,
+    pub check_for_updates: bool,
 }
 
 impl Default for General {
@@ -31,6 +32,7 @@ impl Default for General {
             language: LanguageSetting::default(),
             refresh_interval_ms: 3000,
             log_level: LogLevel::default(),
+            check_for_updates: false,
         }
     }
 }

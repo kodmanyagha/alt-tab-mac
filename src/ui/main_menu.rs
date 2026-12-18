@@ -13,7 +13,7 @@ use crate::i18n::{Key, t};
 /// minimize go to the focused window through the responder chain, so they have no target.
 pub fn build_main_menu(mtm: MainThreadMarker, target: &MenuTarget) -> Retained<NSMenu> {
     let bar = NSMenu::new(mtm);
-    bar.addItem(&top_level(mtm, "alt-tab-mac", &app_menu(mtm, target)));
+    bar.addItem(&top_level(mtm, "Alt Tab Mac", &app_menu(mtm, target)));
     bar.addItem(&top_level(mtm, t(Key::MenuEdit), &edit_menu(mtm)));
     bar.addItem(&top_level(mtm, t(Key::MenuWindow), &window_menu(mtm)));
     bar

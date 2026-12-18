@@ -14,7 +14,7 @@ macOS için hızlı, **pencere tabanlı** geçiş uygulaması. Rust ile sıfırd
   basışlar bile çalışır, yavaş uygulamalar (PhpStorm, Electron…) paneli hiç bekletmez.
 - **Hafif:** Boştayken işlemci ≈ %0, bellek ~15 MB.
 - Intel ve Apple Silicon tek uygulamada, macOS 11 Big Sur ve sonrası.
-- Türkçe ve İngilizce arayüz.
+- Türkçe, İngilizce, Almanca, İspanyolca ve Portekizce arayüz.
 
 <p align="center"><img src="docs/images/icons.gif" alt="İkon stilinde geçiş paneli, seçim pencereden pencereye geçiyor"></p>
 
@@ -100,11 +100,28 @@ sekmede açılır; sonradan menü çubuğu simgesi → **İzinler…** ile ulaş
   (İzinler sekmesinde **Uygulamayı yeniden başlat** butonu var).
   İzin yoksa önizleme yerine uygulama ikonu gösterilir.
 
+**Güncellemeden sonra** Erişilebilirlik anahtarı açık göründüğü hâlde kısayollar
+çalışmayabilir: uygulama henüz Apple Developer ID ile imzalanmadığı için macOS her yeni
+sürümü yeni bir uygulama sayar. İzinler sekmesi bunu fark eder ve **İzni sıfırla** butonunu
+gösterir; tıklayın ve listede alt-tab-mac'i yeniden açın.
+
 ## Ayarlar
 
 Menü çubuğu simgesi → **Ayarlar…** (`⌘,`). Her değişiklik anında uygulanır ve
 `~/Library/Application Support/alt-tab-mac/config.toml` dosyasına kaydedilir. Bu dosya
 elle de düzenlenip menüden yeniden yüklenebilir.
+
+**Güncellemeler:** Ayarlar → Genel altındaki "Günde bir kez güncelleme kontrol et" (varsayılan
+olarak kapalı) GitHub'dan yalnızca son sürümün numarasını ister; sizinle ilgili hiçbir şey
+gönderilmez. "Şimdi kontrol et" bu ayar kapalıyken de çalışır. Yeni sürüm varsa menü çubuğu
+menüsünde **Güncelleme var** görünür.
+
+## Çeviriler
+
+Arayüz metinleri `src/i18n/` klasöründe, her dil için bir dosya (`en.rs`, `de.rs`, …). Yeni
+bir dil eklemek için `en.rs`'yi kopyalayıp çevirin ve `src/i18n/mod.rs`'nin başındaki kısa
+adımları izleyin; eksik kalan her metni derleyici listeler. Pull request'ler memnuniyetle
+karşılanır.
 
 ## Loglar
 

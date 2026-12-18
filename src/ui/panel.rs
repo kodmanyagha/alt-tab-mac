@@ -9,7 +9,7 @@ use objc2_foundation::{NSPoint, NSRect, NSSize};
 
 use super::fit::fit;
 use super::icons::IconCache;
-use super::item_view::{ItemContent, ItemView};
+use super::item_view::{Badge, ItemContent, ItemView};
 use super::layout::{self, Bounds, Layout};
 use super::mouse_view::MouseView;
 use super::theme::{self, Look};
@@ -149,7 +149,7 @@ impl SwitcherPanel {
 fn content_for<'a>(w: &'a WindowInfo, images: &'a Images, style: Style) -> ItemContent<'a> {
     let thumbnail = if style.uses_previews() { images.thumbnails.get(w.id) } else { None };
     let dimmed = w.is_app_without_windows();
-    ItemContent { icon: images.icons.get(w.pid), thumbnail, title: display_title(w), dimmed }
+    ItemContent { icon: images.icons.get(w.pid), thumbnail, title: display_title(w), dimmed, badge: Badge::of(w) }
 }
 
 /// Windows without a title show the app name; apps without windows say so after their name.

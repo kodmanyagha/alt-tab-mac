@@ -3,7 +3,8 @@
 use objc2::MainThreadMarker;
 use objc2::rc::Retained;
 use objc2_app_kit::{
-    NSButton, NSColor, NSControlStateValueOff, NSControlStateValueOn, NSFont, NSPopUpButton, NSTextField,
+    NSButton, NSColor, NSControlSize, NSControlStateValueOff, NSControlStateValueOn, NSFont, NSPopUpButton,
+    NSProgressIndicator, NSProgressIndicatorStyle, NSTextField,
 };
 use objc2_foundation::{NSRect, NSString};
 
@@ -11,6 +12,17 @@ use crate::ui::settings::binding::bind;
 
 pub fn label(mtm: MainThreadMarker, text: &str) -> Retained<NSTextField> {
     NSTextField::labelWithString(&NSString::from_str(text), mtm)
+}
+
+/// A small spinning "busy" indicator, already animating.
+pub fn spinner(mtm: MainThreadMarker) -> Retained<NSProgressIndicator> {
+    let indicator = NSProgressIndicator::new(mtm);
+    indicator.setStyle(NSProgressIndicatorStyle::Spinning);
+    indicator.setControlSize(NSControlSize::Small);
+    indicator.setIndeterminate(true);
+    // SAFETY: The sender is only passed on to the action machinery; `None` (no sender) is always valid.
+    unsafe { indicator.startAnimation(None) };
+    indicator
 }
 
 pub fn header(mtm: MainThreadMarker, text: &str) -> Retained<NSTextField> {

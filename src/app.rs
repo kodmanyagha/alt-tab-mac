@@ -27,6 +27,7 @@ pub fn run() {
     crate::logging::set_level(config.general.log_level);
     status_item::install(mtm);
     app_delegate::install(mtm);
+    crate::updates::start_automatic_checks();
     start_when_trusted(mtm, config);
     app.run();
 }
@@ -56,6 +57,7 @@ fn poll_permission() {
 }
 
 fn start_services(config: Config) {
+    permissions::remember_granted();
     let Some(mtm) = MainThreadMarker::new() else {
         tracing::error!("services must be started on the main thread");
         return;

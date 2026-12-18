@@ -120,7 +120,7 @@ fn describe(mtm: MainThreadMarker, window: &NSWindow) -> WindowInfo {
     WindowInfo {
         id: WindowId(window.windowNumber() as u32),
         pid: Pid(std::process::id() as i32),
-        app_name: "alt-tab-mac".into(),
+        app_name: "Alt Tab Mac".into(),
         bundle_id: bundle::identifier(),
         title: window.title().to_string(),
         frame: screens::to_cg(&window.frame(), screens::primary_height(mtm)),

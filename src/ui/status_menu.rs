@@ -7,7 +7,8 @@ use objc2_app_kit::{NSMenu, NSMenuItem, NSWorkspace};
 use objc2_foundation::{NSObject, NSString, NSURL};
 
 use crate::config;
-use crate::i18n::{Key, t};
+use crate::i18n::{Key, Template, t, tf};
+use crate::updates;
 
 define_class!(
     #[unsafe(super(NSObject))]
@@ -33,6 +34,11 @@ define_class!(
             NSWorkspace::sharedWorkspace().openURL(&url);
         }
 
+        #[unsafe(method(openDownloadPage:))]
+        fn open_download_page(&self, _sender: Option<&AnyObject>) {
+            updates::open_download_page();
+        }
+
         #[unsafe(method(reloadConfig:))]
         fn reload_config(&self, _sender: Option<&AnyObject>) {
             crate::controller::reload_config();
@@ -50,6 +56,11 @@ impl MenuTarget {
 
 pub fn build_menu(mtm: MainThreadMarker, target: &MenuTarget) -> Retained<NSMenu> {
     let menu = NSMenu::new(mtm);
+    if let Some(version) = updates::available_update() {
+        let title = tf(Template::UpdateAvailableMenu, version);
+        menu.addItem(&menu_item(mtm, &title, "", Some(sel!(openDownloadPage:)), Some(target)));
+        menu.addItem(&NSMenuItem::separatorItem(mtm));
+    }
     menu.addItem(&menu_item(mtm, t(Key::MenuSettings), ",", Some(sel!(openSettings:)), Some(target)));
     menu.addItem(&menu_item(mtm, t(Key::MenuPermissions), "", Some(sel!(openPermissions:)), Some(target)));
     menu.addItem(&NSMenuItem::separatorItem(mtm));

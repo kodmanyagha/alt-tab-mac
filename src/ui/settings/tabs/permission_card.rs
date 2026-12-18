@@ -26,10 +26,14 @@ pub fn permission_card(
 
 /// Shows "Granted" in green or "Not granted" in orange.
 pub fn show_status(status: &NSTextField, granted: bool) {
-    let (text, color) = if granted {
-        (t(Key::PermissionGranted), NSColor::systemGreenColor())
-    } else {
-        (t(Key::PermissionMissing), NSColor::systemOrangeColor())
+    show_problem(status, if granted { None } else { Some(Key::PermissionMissing) });
+}
+
+/// Shows "Granted" in green, or the problem in orange.
+pub fn show_problem(status: &NSTextField, problem: Option<Key>) {
+    let (text, color) = match problem {
+        None => (t(Key::PermissionGranted), NSColor::systemGreenColor()),
+        Some(problem) => (t(problem), NSColor::systemOrangeColor()),
     };
     status.setStringValue(&NSString::from_str(text));
     status.setTextColor(Some(&color));

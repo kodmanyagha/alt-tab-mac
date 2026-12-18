@@ -14,7 +14,7 @@ open source, now and forever.
   50 ms tap works and slow apps (PhpStorm, Electron…) never delay it.
 - **Light:** ~0% CPU when idle, ~15 MB memory.
 - Intel and Apple Silicon in a single app, macOS 11 Big Sur and later.
-- Turkish and English interface.
+- Interface in English, German, Spanish, Portuguese and Turkish.
 
 <p align="center"><img src="docs/images/icons.gif" alt="The switcher panel in the icons style, with the selection moving from window to window"></p>
 
@@ -100,11 +100,27 @@ open on this tab; later it can be reached from the menu bar icon → **Permissio
   has a **Restart app** button). Without it, the app
   icon is shown in place of the preview.
 
+**After an update** the Accessibility switch may still look on while the shortcuts do not
+work: the app is not signed with an Apple Developer ID yet, so macOS treats every new
+version as a new app. The Permissions tab notices this and shows a **Reset permission**
+button; click it and turn alt-tab-mac on again in the list.
+
 ## Settings
 
 Menu bar icon → **Settings…** (`⌘,`). Every change is applied immediately and saved to
 `~/Library/Application Support/alt-tab-mac/config.toml`, which can also be edited by hand
 and reloaded from the menu.
+
+**Updates:** under Settings → General, "Check for updates once a day" (off by default) asks
+GitHub only for the number of the latest release; nothing about you is sent. "Check now"
+works without it. When a newer version exists, the menu bar menu shows **Update Available**.
+
+## Translations
+
+The interface texts are in `src/i18n/`, one file per language (`en.rs`, `de.rs`, …). To add a
+language, copy `en.rs`, translate it and follow the short steps at the top of
+`src/i18n/mod.rs`; the compiler lists every text that is still missing. Pull requests are
+welcome.
 
 ## Logs
 

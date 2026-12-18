@@ -18,6 +18,9 @@ impl AppController {
             self.remove_from_session(&self.affected_windows(id, action));
         } else {
             self.mark_in_session(id, action);
+            if let Some(selected) = self.switcher.selected() {
+                self.refresh_panel(selected);
+            }
         }
     }
 

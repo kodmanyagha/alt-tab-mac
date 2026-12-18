@@ -12,11 +12,17 @@ use crate::i18n::{Key, LanguageSetting, Template, t, tf};
 use crate::logging::{self, LogLevel};
 use crate::macos::{finder, login_item};
 use crate::ui::settings::widgets::{
-    button, checkbox, choice_field, choice_field_raw, fieldset, note, popup, popup_field, two_columns,
+    button, checkbox, choice_field, choice_field_raw, fieldset, hstack, note, popup, popup_field, spinner, two_columns,
 };
+use crate::updates::{self, UpdateStatus};
 
-const LANGUAGES: [(LanguageSetting, &str); 2] =
-    [(LanguageSetting::Turkish, "Türkçe"), (LanguageSetting::English, "English")];
+const LANGUAGES: [(LanguageSetting, &str); 5] = [
+    (LanguageSetting::German, "Deutsch"),
+    (LanguageSetting::English, "English"),
+    (LanguageSetting::Spanish, "Español"),
+    (LanguageSetting::Portuguese, "Português"),
+    (LanguageSetting::Turkish, "Türkçe"),
+];
 
 const REFERENCES: [(ScreenReference, Key); 2] =
     [(ScreenReference::ActiveWindow, Key::ActiveWindowScreen), (ScreenReference::Cursor, Key::CursorScreen)];
@@ -42,7 +48,8 @@ pub fn build(mtm: MainThreadMarker, config: &Config) -> Retained<NSView> {
     let mouse = mouse_fieldset(mtm, config);
     let panel = panel_fieldset(mtm, config);
     let logs = logs_fieldset(mtm, config);
-    Retained::into_super(two_columns(mtm, &[&language, &startup, &mouse], &[&panel, &logs]))
+    let updates = updates_fieldset(mtm, config);
+    Retained::into_super(two_columns(mtm, &[&language, &startup, &mouse, &updates], &[&panel, &logs]))
 }
 
 /// The box title already says "Language", so the popup has no label.
@@ -94,6 +101,47 @@ fn logs_fieldset(mtm: MainThreadMarker, config: &Config) -> Retained<NSView> {
     let logs_note = note(mtm, t(Key::LogsNote));
     let show = button(mtm, t(Key::ShowLogFile), || finder::reveal(&logging::log_path()));
     fieldset(mtm, t(Key::Logs), &[&level, &logs_note, &show])
+}
+
+fn updates_fieldset(mtm: MainThreadMarker, config: &Config) -> Retained<NSView> {
+    let automatic = checkbox(mtm, t(Key::CheckForUpdates), config.general.check_for_updates, |v| {
+        update_config(|c| c.general.check_for_updates = v)
+    });
+    let updates_note = note(mtm, t(Key::UpdatesNote));
+    let status = update_status_view(mtm);
+    let check = button(mtm, t(Key::CheckNow), updates::check_now);
+    check.setEnabled(!updates::is_checking());
+    let download =
+        updates::available_update().map(|_| button(mtm, t(Key::DownloadUpdate), updates::open_download_page));
+    let mut views: Vec<&NSView> = vec![&automatic, &updates_note];
+    if let Some(status) = &status {
+        views.push(status);
+    }
+    views.push(&check);
+    if let Some(download) = &download {
+        views.push(download);
+    }
+    fieldset(mtm, t(Key::Updates), &views)
+}
+
+/// A spinner while a check runs, otherwise the result of the last check (nothing before the first one).
+fn update_status_view(mtm: MainThreadMarker) -> Option<Retained<NSView>> {
+    if updates::is_checking() {
+        let spinner = spinner(mtm);
+        let text = note(mtm, t(Key::CheckingForUpdates));
+        let row: [&NSView; 2] = [&spinner, &text];
+        return Some(Retained::into_super(hstack(mtm, &row)));
+    }
+    let status = updates::last_status()?;
+    Some(Retained::into_super(Retained::into_super(note(mtm, &update_status_text(status)))))
+}
+
+fn update_status_text(status: UpdateStatus) -> String {
+    match status {
+        UpdateStatus::UpToDate => t(Key::UpToDate).to_string(),
+        UpdateStatus::Available(version) => tf(Template::UpdateAvailable, version),
+        UpdateStatus::Failed => t(Key::UpdateCheckFailed).to_string(),
+    }
 }
 
 fn delay_field(mtm: MainThreadMarker, current: u64) -> Retained<NSView> {

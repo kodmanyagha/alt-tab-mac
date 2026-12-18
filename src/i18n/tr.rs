@@ -17,11 +17,11 @@ pub fn text(key: Key) -> &'static str {
         MenuMinimize => "Küçült",
         MenuClose => "Kapat",
         PermissionsIntro => {
-            "alt-tab-mac'in çalışabilmesi için macOS'un bir izin vermesi gerekiyor. Aşağıdaki adımları izleyin; durumlar kendiliğinden güncellenir."
+            "Alt Tab Mac'in çalışabilmesi için macOS'un bir izin vermesi gerekiyor. Aşağıdaki adımları izleyin; durumlar kendiliğinden güncellenir."
         }
         AccessibilityTitle => "1. Erişilebilirlik (zorunlu)",
         AccessibilityText => {
-            "Kısayolu yakalamak ve pencereler arasında geçmek için gerekir. Butona tıklayın, açılan listede alt-tab-mac'i açık konuma getirin."
+            "Kısayolu yakalamak ve pencereler arasında geçmek için gerekir. Butona tıklayın, açılan listede Alt Tab Mac'i açık konuma getirin."
         }
         ScreenRecordingTitle => "2. Ekran Kaydı (isteğe bağlı)",
         ScreenRecordingText => {
@@ -31,10 +31,15 @@ pub fn text(key: Key) -> &'static str {
         PermissionMissing => "İzin verilmedi",
         OpenSystemSettings => "Sistem Ayarları'nı aç",
         RestartApp => "Uygulamayı yeniden başlat",
-        PermissionsReady => "Her şey hazır, alt-tab-mac çalışıyor. Denemek için ⌘Tab'a basın.",
+        PermissionsReady => "Her şey hazır, Alt Tab Mac çalışıyor. Denemek için ⌘Tab'a basın.",
         PermissionsWaiting => "Erişilebilirlik izni bekleniyor…",
+        PermissionLostAfterUpdate => "Güncellemeden sonra çalışmıyor",
+        PermissionsLostAfterUpdate => {
+            "macOS güncellenen uygulamayı yeni bir uygulama sayıyor; bu yüzden eski izin açık görünse de artık geçerli değil. “İzni sıfırla”ya tıklayın, ardından açılan listede Alt Tab Mac’i yeniden açın."
+        }
+        ResetPermission => "İzni sıfırla",
 
-        SettingsTitle => "alt-tab-mac Ayarları",
+        SettingsTitle => "Alt Tab Mac Ayarları",
         TabGeneral => "Genel",
         TabShortcuts => "Kısayollar",
         TabAppearance => "Görünüm",
@@ -72,6 +77,14 @@ pub fn text(key: Key) -> &'static str {
             "Bir sorunu bildirirken seviyeyi \"Ayrıntılı\" yapın, sorunu tekrarlayın ve log dosyasını gönderin. Dosyada en son 2000 satır tutulur."
         }
         ShowLogFile => "Log dosyasını Finder'da göster",
+        Updates => "Güncellemeler",
+        CheckForUpdates => "Günde bir kez güncelleme kontrol et",
+        UpdatesNote => "Yalnızca GitHub’dan son sürümün numarası istenir; sizinle ilgili hiçbir şey gönderilmez.",
+        CheckNow => "Şimdi kontrol et",
+        UpToDate => "En son sürümü kullanıyorsunuz.",
+        CheckingForUpdates => "Kontrol ediliyor…",
+        UpdateCheckFailed => "Ağ hatası oluştu, güncelleme kontrol edilemedi.",
+        DownloadUpdate => "İndir…",
 
         Theme => "Tema",
         ThemeSystem => "Sistem",
@@ -151,7 +164,7 @@ pub fn text(key: Key) -> &'static str {
 
         Donate => "Bağış",
         DonateNote => {
-            "Alt-Tab Mac ücretsizdir ve her zaman ücretsiz kalacaktır. Ben açık kaynak ile başlayıp sonradan \
+            "Alt Tab Mac ücretsizdir ve her zaman ücretsiz kalacaktır. Ben açık kaynak ile başlayıp sonradan \
              ücretliye dönüştürülmesinden ve basit işler için ücret talep edilmesinden çok rahatsız olan bir \
              yazılım geliştirici olarak bu projeyi sizler için geliştirdim. Bununla birlikte eğer bağış yapmak ve \
              beni desteklemek isterseniz aşağıdaki kripto adreslerime istediğiniz miktarda bağış yapabilirsiniz. \
@@ -176,5 +189,7 @@ pub fn template(template: Template, value: &str) -> String {
         Template::ShortcutTitle => format!("Kısayol {value}"),
         Template::Version => format!("Sürüm {value}"),
         Template::ConfigFile => format!("Ayar dosyası: {value}"),
+        Template::UpdateAvailable => format!("{value} sürümü çıktı."),
+        Template::UpdateAvailableMenu => format!("Güncelleme var: {value}…"),
     }
 }

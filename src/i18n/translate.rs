@@ -5,12 +5,15 @@ use std::fmt::Display;
 use super::key::Key;
 use super::language::{Lang, current};
 use super::template::Template;
-use super::{en, tr};
+use super::{de, en, es, pt, tr};
 
 pub fn t(key: Key) -> &'static str {
     match current() {
         Lang::Turkish => tr::text(key),
         Lang::English => en::text(key),
+        Lang::German => de::text(key),
+        Lang::Spanish => es::text(key),
+        Lang::Portuguese => pt::text(key),
     }
 }
 
@@ -20,6 +23,9 @@ pub fn tf(template: Template, value: impl Display) -> String {
     match current() {
         Lang::Turkish => tr::template(template, &value),
         Lang::English => en::template(template, &value),
+        Lang::German => de::template(template, &value),
+        Lang::Spanish => es::template(template, &value),
+        Lang::Portuguese => pt::template(template, &value),
     }
 }
 

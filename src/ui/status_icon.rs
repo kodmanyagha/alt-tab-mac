@@ -20,7 +20,7 @@ pub fn status_icon() -> Retained<NSImage> {
     });
     let image = NSImage::imageWithSize_flipped_drawingHandler(NSSize::new(ICON_WIDTH, ICON_HEIGHT), true, &draw);
     image.setTemplate(true);
-    image.setAccessibilityDescription(Some(&NSString::from_str("alt-tab-mac")));
+    image.setAccessibilityDescription(Some(&NSString::from_str("Alt Tab Mac")));
     image
 }
 

@@ -6,4 +6,6 @@ pub enum Template {
     ShortcutTitle,
     Version,
     ConfigFile,
+    UpdateAvailable,
+    UpdateAvailableMenu,
 }

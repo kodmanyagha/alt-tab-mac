@@ -5,6 +5,10 @@ use crate::core::style::Style;
 
 const GAP: f64 = 6.0;
 const ROW_VISUAL_SCALE: f64 = 0.5;
+const BADGE_SCALE: f64 = 0.3;
+const MIN_BADGE: f64 = 14.0;
+const MAX_BADGE: f64 = 22.0;
+const BADGE_INSET: f64 = 2.0;
 
 #[derive(Clone, Copy, Debug)]
 pub struct ItemMetrics {
@@ -48,6 +52,20 @@ impl Base {
 
     fn label_height(&self) -> f64 {
         self.lines * self.line
+    }
+}
+
+impl ItemMetrics {
+    /// The state badge (minimized, hidden) in the top-right corner of the preview, or of the icon when there is no
+    /// preview. AppKit coordinates: `y` grows upwards.
+    pub fn badge(&self) -> (f64, f64, f64) {
+        let (x, y, width, height) = match (self.thumbnail, self.icon) {
+            (Some(thumbnail), _) => thumbnail,
+            (None, Some((x, y, size))) => (x, y, size, size),
+            (None, None) => (0.0, 0.0, self.width, self.height),
+        };
+        let size = (width.min(height) * BADGE_SCALE).clamp(MIN_BADGE, MAX_BADGE);
+        (x + width - size - BADGE_INSET, y + height - size - BADGE_INSET, size)
     }
 }
 
@@ -167,6 +185,24 @@ mod tests {
             "the corner icon sits inside the right half of the thumbnail"
         );
         assert!(iy >= ty, "the corner icon does not start above the thumbnail");
+    }
+
+    #[test]
+    fn badge_sits_in_the_top_right_corner_of_the_visual() {
+        for style in [Style::Icons, Style::Previews, Style::List] {
+            let m = metrics(style, &Appearance::default(), 1.0);
+            let (x, y, size) = m.badge();
+            let (vx, vy, vw, vh) = m.thumbnail.unwrap_or_else(|| {
+                let (ix, iy, s) = m.icon.unwrap();
+                (ix, iy, s, s)
+            });
+            assert!(x + size <= vx + vw && y + size <= vy + vh, "{style:?}: the badge stays inside the visual");
+            let (center_x, center_y) = (x + size / 2.0, y + size / 2.0);
+            assert!(
+                center_x > vx + vw / 2.0 && center_y > vy + vh / 2.0,
+                "{style:?}: the badge's center is in the top-right quarter"
+            );
+        }
     }
 
     #[test]

@@ -13,6 +13,7 @@ mod macos;
 mod thumbnails;
 mod tracker;
 mod ui;
+mod updates;
 
 use objc2::MainThreadMarker;
 

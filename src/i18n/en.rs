@@ -17,11 +17,11 @@ pub fn text(key: Key) -> &'static str {
         MenuMinimize => "Minimize",
         MenuClose => "Close",
         PermissionsIntro => {
-            "alt-tab-mac needs a permission from macOS before it can work. Follow the steps below; the status updates by itself."
+            "Alt Tab Mac needs a permission from macOS before it can work. Follow the steps below; the status updates by itself."
         }
         AccessibilityTitle => "1. Accessibility (required)",
         AccessibilityText => {
-            "Needed to catch the shortcut and switch between windows. Click the button and turn alt-tab-mac on in the list that opens."
+            "Needed to catch the shortcut and switch between windows. Click the button and turn Alt Tab Mac on in the list that opens."
         }
         ScreenRecordingTitle => "2. Screen Recording (optional)",
         ScreenRecordingText => {
@@ -31,10 +31,15 @@ pub fn text(key: Key) -> &'static str {
         PermissionMissing => "Not granted",
         OpenSystemSettings => "Open System Settings",
         RestartApp => "Restart app",
-        PermissionsReady => "All set, alt-tab-mac is working. Press ⌘Tab to try it.",
+        PermissionsReady => "All set, Alt Tab Mac is working. Press ⌘Tab to try it.",
         PermissionsWaiting => "Waiting for Accessibility permission…",
+        PermissionLostAfterUpdate => "Not working after the update",
+        PermissionsLostAfterUpdate => {
+            "macOS treats the updated app as a new app, so the old permission no longer applies even though it still looks on. Click “Reset permission”, then turn Alt Tab Mac on again in the list that opens."
+        }
+        ResetPermission => "Reset permission",
 
-        SettingsTitle => "alt-tab-mac Settings",
+        SettingsTitle => "Alt Tab Mac Settings",
         TabGeneral => "General",
         TabShortcuts => "Shortcuts",
         TabAppearance => "Appearance",
@@ -72,6 +77,14 @@ pub fn text(key: Key) -> &'static str {
             "When reporting a problem, set the level to \"Detailed\", reproduce the problem and send the log file. The file keeps the newest 2000 lines."
         }
         ShowLogFile => "Show log file in Finder",
+        Updates => "Updates",
+        CheckForUpdates => "Check for updates once a day",
+        UpdatesNote => "Only asks GitHub for the number of the latest version; nothing is sent about you.",
+        CheckNow => "Check now",
+        UpToDate => "You have the latest version.",
+        CheckingForUpdates => "Checking…",
+        UpdateCheckFailed => "A network error occurred; could not check for updates.",
+        DownloadUpdate => "Download…",
 
         Theme => "Theme",
         ThemeSystem => "System",
@@ -151,7 +164,7 @@ pub fn text(key: Key) -> &'static str {
 
         Donate => "Donate",
         DonateNote => {
-            "Alt-Tab Mac is free and will always stay free. As a software developer who is deeply bothered by \
+            "Alt Tab Mac is free and will always stay free. As a software developer who is deeply bothered by \
              projects that start as open source and later turn paid, and by charging money for simple things, \
              I built this project for all of you. That said, if you would like to donate and support me, you can \
              send any amount you like to my crypto addresses below. It would make me very happy. In the future, \
@@ -175,5 +188,7 @@ pub fn template(template: Template, value: &str) -> String {
         Template::ShortcutTitle => format!("Shortcut {value}"),
         Template::Version => format!("Version {value}"),
         Template::ConfigFile => format!("Config file: {value}"),
+        Template::UpdateAvailable => format!("Version {value} is available."),
+        Template::UpdateAvailableMenu => format!("Update Available: {value}…"),
     }
 }

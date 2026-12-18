@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+pub mod accessibility;
 pub mod actions;
 pub mod appearance;
 pub mod filter;
@@ -19,4 +20,5 @@ pub mod spaces;
 pub mod style;
 pub mod switcher;
 pub mod system_shortcuts;
+pub mod version;
 pub mod window_kind;
