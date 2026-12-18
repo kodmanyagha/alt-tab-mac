@@ -414,7 +414,7 @@ floating_panels = true    # Fonts, Colors, tool palettes
 - [x] README GIFs rendered from made-up windows (`--render-demo`, `scripts/make-demo-gifs.sh`)
 - [x] Window rules reworked with `examples/window_zoo` (3.A): self-drawn windows, always-on-top
       windows and floating panels listed, overlays hidden
-- [x] Releases: v0.2.0 published on GitHub (universal zip, dmg, SHA256SUMS, Homebrew cask);
+- [x] Releases: v0.2.0 and v0.2.1 published on GitHub (universal zip, dmg, SHA256SUMS, Homebrew cask);
       v0.1.0 was removed together with the donation details that should not have been public
 - [x] All git operations as kodmanyagha (`kodmanyagha@gmail.com`)
 
